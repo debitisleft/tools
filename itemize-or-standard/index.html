@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itemize or Standard Deduction? 2026 Calculator (Tax Year 2026)</title>
+<meta name="description" content="Compare your 2026 itemized deductions with the standard deduction, including the $40,400 SALT cap and its income phase-down, the mortgage interest limit and the 7.5% medical floor. See which way you come out ahead and what it is worth.">
+<link rel="canonical" href="https://debitisleft.github.io/tools/itemize-or-standard/">
+<meta name="theme-color" content="#1f4f6b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Debit Is Left">
+<meta property="og:title" content="Itemize or Standard Deduction? 2026 Calculator">
+<meta property="og:description" content="The 2026 standard deduction is $16,100 single and $32,200 joint. The SALT cap is $40,400 and shrinks with income. Enter your numbers and see which way wins.">
+<meta property="og:url" content="https://debitisleft.github.io/tools/itemize-or-standard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Itemize or Standard Deduction? 2026 Calculator">
+<meta name="twitter:description" content="2026 standard deduction versus your Schedule A, with the SALT cap phase-down most calculators skip.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Itemize or Standard Deduction Calculator (2026)","url":"https://debitisleft.github.io/tools/itemize-or-standard/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Compares itemized deductions with the 2026 federal standard deduction, applying the $40,400 SALT cap and its phase-down, the mortgage interest limit and the medical expense floor.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Debit Is Left"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the standard deduction for 2026?","acceptedAnswer":{"@type":"Answer","text":"For tax year 2026 the standard deduction is $16,100 for single filers and married people filing separately, $32,200 for married couples filing jointly, and $24,150 for heads of household. Taxpayers 65 or older or blind add $1,650 per condition, or $2,050 if unmarried and not a surviving spouse. These amounts come from IRS Revenue Procedure 2025-32, section 4.14."}},
+{"@type":"Question","name":"What is the SALT cap for 2026?","acceptedAnswer":{"@type":"Answer","text":"The 2026 cap on state and local tax deductions is $40,400, or $20,200 for a married person filing separately. It drops by 30 percent of modified adjusted gross income above $505,000, and never below $10,000. The rule is in 26 U.S.C. 164(b)(6) and (b)(7) as amended in July 2025."}},
+{"@type":"Question","name":"Is itemizing always better if my itemized deductions are larger?","acceptedAnswer":{"@type":"Answer","text":"Larger is better, but the comparison is against the standard deduction you would otherwise take, including any age or blindness addition. Itemizing by $1,100 more saves tax only on that $1,100 at your marginal rate. If the two are close, bunching charitable gifts into one year can be worth more than itemizing every year."}},
+{"@type":"Question","name":"Do I lose the extra standard deduction if I itemize?","acceptedAnswer":{"@type":"Answer","text":"Yes. The additional standard deduction for age 65 or blindness is only available with the standard deduction, so it raises the bar that itemized deductions have to clear."}},
+{"@type":"Question","name":"Can I deduct all of my mortgage interest?","acceptedAnswer":{"@type":"Answer","text":"Interest is deductible on acquisition debt up to $750,000, or $375,000 if married filing separately. If the average balance is higher, the share of interest above the limit is not deductible. Home equity interest counts only when the loan was used to buy, build or substantially improve the home."}}]}
+</script>
+<style>
+  :root { --ink:#18242c; --muted:#5a6b76; --line:#dce5ea; --bg:#f5f8fa; --card:#fff; --accent:#1f4f6b; --accent2:#8a4b23; --good:#1d6b52; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+  .brand { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .brand a { color:inherit; text-decoration:none; }
+  h1 { font-size:clamp(27px,4.4vw,40px); line-height:1.12; letter-spacing:-.02em; margin:8px 0 10px; }
+  .lede { font-size:18px; color:var(--muted); max-width:66ch; margin:0 0 22px; }
+  h2 { font-size:20px; margin:0 0 10px; }
+  h3 { font-size:15px; margin:20px 0 6px; }
+  p { margin:0 0 12px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; }
+  .fields { display:grid; grid-template-columns:1fr; gap:14px 18px; }
+  @media (min-width:720px) { .fields { grid-template-columns:1fr 1fr; } .fields .wide { grid-column:1 / -1; } }
+  .field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .field label { font-size:13px; color:var(--muted); font-weight:600; }
+  .field .hint { font-size:12px; color:var(--muted); font-weight:400; }
+  .field input[type="text"], .field select { font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); width:100%; }
+  .field input[type="text"]:focus-visible, .field select:focus-visible { outline:3px solid #8ab4c8; outline-offset:2px; }
+  .checks { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:6px; }
+  .checks label { display:flex; gap:8px; align-items:center; font-size:14px; color:var(--muted); font-weight:500; }
+  .checks input { width:1.05rem; height:1.05rem; accent-color:var(--accent); }
+  .headline { display:flex; flex-wrap:wrap; gap:26px 40px; align-items:flex-end; }
+  .big { font-size:clamp(30px,5vw,42px); font-weight:800; letter-spacing:-.03em; line-height:1.05; color:var(--accent2); }
+  .big.win { color:var(--good); }
+  .big small { display:block; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:22px; }
+  .stat { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#fbfdfe; }
+  .stat .k { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .stat .v { font-size:21px; font-weight:800; letter-spacing:-.02em; }
+  .stat .n { font-size:12px; color:var(--muted); }
+  .callout { border-left:4px solid var(--accent); background:#f2f7fa; border-radius:0 12px 12px 0; padding:12px 16px; margin:16px 0 0; font-size:15px; }
+  .callout.alt { border-left-color:var(--accent2); background:#fdf6ef; }
+  .callout strong { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 4px; }
+  th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  tbody tr:last-child td { border-bottom:0; }
+  tr.total td { font-weight:800; border-top:2px solid var(--line); }
+  .scroll { overflow-x:auto; }
+  .cut { color:var(--warn,#8a3b23); }
+  .note { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; color:var(--muted); font-size:14px; }
+  .note strong { color:var(--ink); }
+  .note ul { margin:8px 0 0; padding-left:20px; }
+  .tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:8px; }
+  .tool { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff; }
+  .tool a { font-weight:700; color:var(--accent); text-decoration:none; }
+  .tool p { font-size:13px; color:var(--muted); margin:4px 0 0; }
+  footer { margin-top:26px; color:var(--muted); font-size:12px; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="https://debitisleft.com/">Debit Is Left</a> &middot; tax year 2026</div>
+  <h1>Itemize or Take the Standard Deduction?</h1>
+  <p class="lede">The 2026 standard deduction is <strong>$16,100</strong> single, <strong>$32,200</strong> joint. The state and local tax cap is <strong>$40,400</strong> and shrinks as income rises. Enter your numbers and see which way you come out ahead &mdash; and what the difference is worth in tax.</p>
+
+  <section class="panel" aria-labelledby="in-h">
+    <h2 id="in-h">Your 2026 return</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="status">Filing status</label>
+        <select id="status">
+          <option value="single">Single</option>
+          <option value="mfj">Married filing jointly</option>
+          <option value="mfs">Married filing separately</option>
+          <option value="hoh">Head of household</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="agi">Adjusted gross income <span class="hint">&mdash; line 11 of Form 1040</span></label>
+        <input id="agi" type="text" inputmode="numeric" value="120,000" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="stateIncome">State income tax paid (or sales tax) <span class="hint">&mdash; state withholding plus payments</span></label>
+        <input id="stateIncome" type="text" inputmode="numeric" value="8,000" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="propertyTax">Real estate tax paid</label>
+        <input id="propertyTax" type="text" inputmode="numeric" value="9,000" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="mortgageInterest">Mortgage interest paid <span class="hint">&mdash; Form 1098, box 1</span></label>
+        <input id="mortgageInterest" type="text" inputmode="numeric" value="12,000" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="mortgageBalance">Average mortgage balance <span class="hint">&mdash; for the $750,000 debt limit</span></label>
+        <input id="mortgageBalance" type="text" inputmode="numeric" value="400,000" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="charitable">Charitable gifts, cash</label>
+        <input id="charitable" type="text" inputmode="numeric" value="3,000" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="medical">Medical expenses paid <span class="hint">&mdash; only the part above 7.5% of AGI counts</span></label>
+        <input id="medical" type="text" inputmode="numeric" value="0" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="other">Other itemized deductions <span class="hint">&mdash; e.g. state disability insurance</span></label>
+        <input id="other" type="text" inputmode="numeric" value="0" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field wide">
+        <label>Age and eyesight</label>
+        <div class="checks">
+          <label><input type="checkbox" id="aged"> Someone on this return is 65 or older</label>
+          <label><input type="checkbox" id="blind"> Someone on this return is blind</label>
+        </div>
+        <span class="hint">Each condition adds $1,650, or $2,050 if single or head of household, up to two on a joint return. Only when you take the standard deduction.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <div class="headline">
+      <div class="big win" id="winner">&mdash;</div>
+      <div>
+        <div style="font-size:14px;color:var(--muted)" id="winner-note">&nbsp;</div>
+        <div style="font-size:28px;font-weight:800;letter-spacing:-.02em" id="winner-gap">&nbsp;</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Standard deduction</div><div class="v" id="std-total">&mdash;</div><div class="n" id="std-note">base amount</div></div>
+      <div class="stat"><div class="k">Your itemized total</div><div class="v" id="item-total">&mdash;</div><div class="n" id="item-note">after the caps</div></div>
+      <div class="stat"><div class="k">Federal tax, either way</div><div class="v" id="tax-pair">&mdash;</div><div class="n">before credits</div></div>
+    </div>
+    <div class="callout" id="verdict"></div>
+    <div class="callout alt" id="lever"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Where your itemized deductions actually land</h2>
+    <div class="scroll">
+      <table id="breakdown">
+        <thead><tr><th>Item</th><th>You entered</th><th>Deductible</th><th>Lost to a limit</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px" id="limits-note"></p>
+  </section>
+
+  <section class="panel">
+    <h2>The 2026 standard deduction, in full</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Filing status</th><th>Standard deduction</th><th>Age 65+ or blind, per condition</th></tr></thead>
+        <tbody>
+          <tr><td>Single</td><td>$16,100</td><td>$2,050</td></tr>
+          <tr><td>Married filing jointly</td><td>$32,200</td><td>$1,650</td></tr>
+          <tr><td>Married filing separately</td><td>$16,100</td><td>$1,650</td></tr>
+          <tr><td>Head of household</td><td>$24,150</td><td>$2,050</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">A dependent's standard deduction is different: it is generally earned income plus $1,350, capped at the amount above. Source: IRS Revenue Procedure 2025-32, sections 4.14(1) and 4.14(3).</p>
+
+    <h3>The state and local tax cap, year by year</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Tax year</th><th>Cap, joint and single</th><th>Cap, married filing separately</th><th>Phase-down starts</th><th>Floor</th></tr></thead>
+        <tbody>
+          <tr><td>2025</td><td>$40,000</td><td>$20,000</td><td>$500,000</td><td>$10,000</td></tr>
+          <tr><td>2026</td><td>$40,400</td><td>$20,200</td><td>$505,000</td><td>$10,000</td></tr>
+          <tr><td>2027</td><td>$40,804</td><td>$20,402</td><td>$510,050</td><td>$10,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">The 2027 figures are not an IRS inflation adjustment: 26 U.S.C. 164(b)(7) sets them at 101% of the prior year, so they follow from the statute. Above the phase-down threshold the cap falls by 30 cents for every extra dollar of modified AGI.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Why the SALT cap changes the answer this year</h2>
+    <p>For eight years the deduction for state and local taxes was capped at $10,000. That made itemizing pointless for most homeowners outside the highest-tax states: property tax plus state income tax rarely cleared the standard deduction on their own.</p>
+    <p>The cap is now $40,400. In a state with a 6% income tax and a $9,000 property tax bill, a household earning $120,000 has about $16,200 of SALT &mdash; more than the $16,100 standard deduction by itself, before a dollar of mortgage interest. That is why itemizing is worth a fresh look rather than an assumption carried over from last year.</p>
+    <p>The catch is the phase-down. The cap falls by 30% of modified AGI above $505,000. At $605,000 of income the cap is $10,400; at $700,000 it is back to the old $10,000 floor. A high earner with a large property tax bill can lose most of the new room, so the same house produces a different answer at a different income.</p>
+
+    <h3>The three places a comparison usually goes wrong</h3>
+    <p><strong>1. The medical floor moves.</strong> Only medical expenses above 7.5% of AGI count, so a $12,000 bill at $80,000 of income contributes $6,000, not $12,000. The floor is a function of income, which means it changes when your income changes.</p>
+    <p><strong>2. Mortgage interest is capped by balance, not by payment.</strong> Interest is deductible on acquisition debt up to $750,000 ($375,000 if married filing separately). Above that, the deductible share is proportional: a $28,000 interest bill on an $800,000 average balance gives $26,250. Interest on a home equity loan counts only if the money bought, built or improved the home.</p>
+    <p><strong>3. Itemizing costs you the age addition.</strong> The extra $1,650 or $2,050 for being 65 or blind applies only to the standard deduction, so a filer who itemizes has to clear a higher bar than the headline number suggests.</p>
+
+    <h3>When you are a few hundred dollars short</h3>
+    <p>If itemizing loses by less than the value of a planned charitable gift, moving that gift into this year can win, and moving it out can lose. Two years of giving in one year, then taking the standard deduction the next, is usually worth more than itemizing narrowly every year. The calculator tells you the exact gap.</p>
+  </section>
+
+  <section class="panel note">
+    <strong>What this calculator leaves out</strong>
+    <ul>
+      <li>Credits, including the child tax credit and the earned income credit, and above-the-line adjustments such as retirement contributions or the self-employed health insurance deduction. Those change your tax, not the deduction comparison.</li>
+      <li>The qualified business income deduction, the additional Medicare tax, the 3.8% net investment income tax and the alternative minimum tax. A large SALT or miscellaneous deduction can pull a return into the AMT, which reverses the benefit.</li>
+      <li>Non-cash charitable gifts, which have their own percentage limits, and gifts to private foundations (30% of AGI).</li>
+      <li>State rules. Some states allow itemized deductions that the federal return does not, and a few decouple from the federal standard deduction.</li>
+      <li>Allocating a shared mortgage or shared taxes between two married people filing separately.</li>
+    </ul>
+    <p style="margin-top:10px">It is a comparison tool, not a tax return. For a decision with money attached &mdash; a sale, a large gift, an entity change &mdash; run the number with a preparer.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Related</h2>
+    <div class="tools">
+      <div class="tool"><a href="https://debitisleft.github.io/tools/tax-bracket-explorer/">2027 tax bracket explorer</a><p>Your marginal rate, your tax, and what the next $1,000 costs, using the 2027 schedules.</p></div>
+      <div class="tool"><a href="https://debitisleft.github.io/tools/tax-deadline-calendar/">2027 tax deadline calendar</a><p>Every federal filing and payment date, shifted for weekends and holidays, with subscribable feeds.</p></div>
+      <div class="tool"><a href="https://debitisleft.github.io/ea-ce-tracker/">EA CE tracker</a><p>Continuing-education hours against the 72-hour cycle, with the 31 CFR 10.6(h) records.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Figures: IRS <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a>, sections 4.01 and 4.14 (standard deduction, additional amounts, rate schedules); <a href="https://www.law.cornell.edu/uscode/text/26/164">26 U.S.C. 164(b)(6)-(7)</a> (SALT cap, phase-down, floor); 26 U.S.C. 163(h)(3)(F) (mortgage debt limit), 213(a) (medical floor), 170(b)(1)(G) (charitable ceiling). Last reviewed December 11, 2026.</p>
+    <p>Calculation happens in your browser. Nothing you type is sent anywhere or stored. <a href="https://debitisleft.github.io/tools/">All free tools</a>.</p>
+  </footer>
+</div>
+
+<script src="deductions.js?v=20261211"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.Deductions;
+  var $ = function (id) { return document.getElementById(id); };
+  var money = D.money;
+
+  var inputs = {
+    status: $('status'), agi: $('agi'), stateIncome: $('stateIncome'), propertyTax: $('propertyTax'),
+    mortgageInterest: $('mortgageInterest'), mortgageBalance: $('mortgageBalance'),
+    charitable: $('charitable'), medical: $('medical'), other: $('other'),
+    aged: $('aged'), blind: $('blind')
+  };
+
+  function read(input) {
+    var raw = String(input.value || '').replace(/[^0-9.]/g, '');
+    var n = parseFloat(raw);
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  function fmt(input) {
+    input.value = read(input) ? read(input).toLocaleString('en-US', { maximumFractionDigits: 0 }) : '';
+  }
+
+  function row(label, entered, allowed, lost) {
+    return '<tr><td>' + label + '</td><td>' + money(entered) + '</td><td>' + money(allowed) + '</td>' +
+      '<td class="' + (lost > 0.5 ? 'cut' : '') + '">' + (lost > 0.5 ? '&minus;' + money(lost) : '&mdash;') + '</td></tr>';
+  }
+
+  function render() {
+    var units = (inputs.aged.checked ? 1 : 0) + (inputs.blind.checked ? 1 : 0);
+    var r = D.compare({
+      status: inputs.status.value,
+      agi: read(inputs.agi),
+      stateIncome: read(inputs.stateIncome),
+      propertyTax: read(inputs.propertyTax),
+      mortgageInterest: read(inputs.mortgageInterest),
+      mortgageBalance: read(inputs.mortgageBalance),
+      charitable: read(inputs.charitable),
+      medical: read(inputs.medical),
+      other: read(inputs.other),
+      aged65: inputs.aged.checked ? units : 0,
+      blind: 0
+    });
+
+    var it = r.itemized;
+
+    $('winner').textContent = r.winner === 'itemized' ? 'Itemize' : 'Take the standard deduction';
+    $('winner').className = 'big' + (r.winner === 'itemized' ? ' win' : '');
+    $('winner-note').textContent = r.winner === 'itemized'
+      ? 'Your Schedule A beats the standard deduction by'
+      : (r.gap === 0 ? 'The two are even, so the simpler route wins' : 'You are short of the standard deduction by');
+    $('winner-gap').textContent = r.gap > 0 ? money(r.gap) : '';
+
+    $('std-total').textContent = money(r.standard.total);
+    $('std-note').textContent = r.standard.units
+      ? money(r.standard.base) + ' plus ' + r.standard.units + ' &times; ' + money(r.standard.perUnit)
+      : 'base amount, no age or blindness addition';
+
+    $('item-total').textContent = money(it.total);
+    $('item-note').textContent = it.disallowed > 0.5
+      ? money(it.disallowed) + ' lost to a limit or floor'
+      : 'no dollars lost to a limit';
+
+    $('tax-pair').textContent = money(r.taxStandard) + ' / ' + money(r.taxItemized);
+
+    var verdict = $('verdict');
+    if (r.winner === 'itemized') {
+      verdict.innerHTML = '<strong>Itemizing saves ' + money(Math.abs(r.taxSaved)) + '</strong> in federal income tax at a ' +
+        D.pct(r.marginalRate) + ' marginal rate. You deduct ' + money(it.total) + ' instead of ' + money(r.standard.total) +
+        ', so ' + money(r.gap) + ' more of your income escapes tax.';
+    } else if (r.gap === 0) {
+      verdict.innerHTML = '<strong>A dead heat.</strong> Your itemized deductions equal the standard deduction. Take the standard deduction: it needs no records and no receipts.';
+    } else {
+      verdict.innerHTML = '<strong>The standard deduction wins by ' + money(r.gap) + '.</strong> Itemizing would raise your taxable income by the same amount and cost ' +
+        money(Math.abs(r.taxSaved)) + ' more in federal tax, so there is nothing to itemize this year.';
+    }
+
+    var lever = $('lever');
+    if (r.charityToTie !== null && r.charityToTie !== undefined) {
+      lever.innerHTML = '<strong>' + money(r.charityToTie) + ' more in charitable gifts</strong> would make itemizing break even. ' +
+        'Your 60%-of-AGI cash ceiling leaves ' + money(r.charityRoom) + ' of room, so the move is available &mdash; but only give it if you were going to give anyway, and consider bunching two years of gifts into one.';
+    } else if (r.winner === 'itemized') {
+      lever.innerHTML = '<strong>Room left under the caps:</strong> ' + money(r.saltHeadroom) +
+        ' of SALT cap, and every extra deductible dollar is worth ' + D.pct(r.marginalRate) + ' in federal tax until your taxable income reaches zero.';
+    } else {
+      lever.innerHTML = '<strong>The gap is larger than your charitable ceiling.</strong> Adding gifts will not flip the answer this year; the honest move is to take the standard deduction and keep the receipts out of it.';
+    }
+
+    var tbody = document.querySelector('#breakdown tbody');
+    tbody.innerHTML = [
+      row('State and local taxes', it.salt.entered, it.salt.allowed, it.salt.cappedBy),
+      row('Mortgage interest', it.mortgage.paid, it.mortgage.allowed, it.mortgage.disallowed),
+      row('Charitable gifts, cash', it.charitable.entered, it.charitable.allowed, it.charitable.cappedBy),
+      row('Medical expenses', it.medical.entered, it.medical.allowed, it.medical.absorbedByFloor),
+      row('Other', it.other.entered, it.other.allowed, 0)
+    ].join('') + '<tr class="total"><td>Itemized total</td><td>' + money(it.enteredTotal) + '</td><td>' +
+      money(it.total) + '</td><td class="' + (it.disallowed > 0.5 ? 'cut' : '') + '">' +
+      (it.disallowed > 0.5 ? '&minus;' + money(it.disallowed) : '&mdash;') + '</td></tr>';
+
+    var lim = $('limits-note');
+    var parts = [];
+    parts.push('SALT cap at ' + money(it.agi) + ' of AGI: ' + money(it.salt.limit.allowed) +
+      (it.salt.limit.phasedDown ? ' (down ' + money(it.salt.limit.reduction) + ' from ' + money(it.salt.limit.cap) + ')' : ''));
+    parts.push('mortgage debt limit ' + money(it.mortgage.limit));
+    parts.push('medical floor ' + D.money2(it.medical.floor) + ' (7.5% of AGI)');
+    lim.textContent = parts.join(' &middot; ').replace(/&middot;/g, '\u00b7');
+  }
+
+  Object.keys(inputs).forEach(function (key) {
+    var el = inputs[key];
+    if (!el) return;
+    if (el.tagName === 'SELECT' || el.type === 'checkbox') {
+      el.addEventListener('change', render);
+    } else {
+      el.addEventListener('input', render);
+      el.addEventListener('blur', function () { fmt(el); render(); });
+    }
+  });
+
+  render();
+}());
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</body>
+</html>
