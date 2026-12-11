@@ -102,7 +102,7 @@
   </div>
 
   <div class="note">
-    <strong>Two things the calendar cannot do.</strong> It is a planning aid, not advice: dates come from the Internal Revenue Code and IRS instructions, and a date that lands on a weekend or federal holiday is moved to the next business day in the file. An extension to file is never an extension to pay. If a deadline is close and the amount is large, talk to a CPA or EA.
+    <strong>What this calendar is not.</strong> It is a planning aid, not advice: dates follow the Internal Revenue Code and IRS instructions, and a date that lands on a weekend or federal holiday is moved to the next business day in the file. An extension to file is never an extension to pay. If a deadline is close and the amount is large, talk to a CPA or EA.
   </div>
 
   <footer>&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision.</footer>
@@ -230,7 +230,7 @@
       if (e.shifted) {
         var s = document.createElement('span');
         s.className = 'shift';
-        s.textContent = 'falls on ' + fmt(e.date) + ', moved to the next business day';
+        s.textContent = ' (statutory date ' + fmt(e.date) + ')';
         date.appendChild(s);
       }
       var title = document.createElement('span');
