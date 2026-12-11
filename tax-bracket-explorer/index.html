@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Tax Brackets and Standard Deduction: Calculator and Tables</title>
+<meta name="description" content="The 2027 federal tax brackets from IRS Revenue Procedure 2026-35, with a calculator that shows your marginal rate, your actual tax, how much room is left before the next bracket, and what the next $1,000 costs.">
+<link rel="canonical" href="https://debitisleft.github.io/tools/tax-bracket-explorer/">
+<meta name="theme-color" content="#1f4f6b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Debit Is Left">
+<meta property="og:title" content="2027 Tax Brackets and Standard Deduction: Calculator and Tables">
+<meta property="og:description" content="Where you actually land in the 2027 brackets, and what the next $1,000 of income really costs.">
+<meta property="og:url" content="https://debitisleft.github.io/tools/tax-bracket-explorer/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 Tax Brackets and Standard Deduction: Calculator and Tables">
+<meta name="twitter:description" content="The 2027 brackets from IRS Rev. Proc. 2026-35, plus a calculator for your real marginal rate and tax.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027 Tax Bracket Explorer","url":"https://debitisleft.github.io/tools/tax-bracket-explorer/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Federal income tax bracket calculator for tax year 2027, using the rate schedules and standard deduction published in IRS Revenue Procedure 2026-35.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Debit Is Left"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are the 2027 federal tax brackets?","acceptedAnswer":{"@type":"Answer","text":"Tax year 2027 keeps seven rates: 10%, 12%, 22%, 24%, 32%, 35% and 37%. For a single filer the 22% rate starts at $52,025 of taxable income and the 37% rate at $661,375. For married couples filing jointly the 22% rate starts at $104,050 and the 37% rate at $793,650. The figures come from IRS Revenue Procedure 2026-35."}},
+{"@type":"Question","name":"What is the 2027 standard deduction?","acceptedAnswer":{"@type":"Answer","text":"For tax year 2027 the standard deduction is $16,600 for single filers and married people filing separately, $33,200 for married couples filing jointly, and $24,925 for heads of household."}},
+{"@type":"Question","name":"Does a raise ever leave me with less money after tax?","acceptedAnswer":{"@type":"Answer","text":"Not from the federal brackets. Only the dollars above a threshold are taxed at the higher rate, so each extra dollar of income adds tax but never removes take-home pay. Losing a credit or a benefit that phases out is the usual way a raise can feel like a loss."}},
+{"@type":"Question","name":"Do the 2027 brackets apply to the return I file in 2027?","acceptedAnswer":{"@type":"Answer","text":"No. The 2027 brackets apply to income earned in 2027 and are used on the return filed in 2028. The return filed in 2027 uses the 2026 brackets."}}]}
+</script>
+<style>
+  :root { --ink:#18242c; --muted:#5a6b76; --line:#dce5ea; --bg:#f5f8fa; --card:#fff; --accent:#1f4f6b; --accent2:#8a4b23; --warn:#8a3b23; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+  .brand { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .brand a { color:inherit; text-decoration:none; }
+  h1 { font-size:clamp(28px,4.6vw,42px); line-height:1.1; letter-spacing:-.02em; margin:8px 0 10px; }
+  .lede { font-size:18px; color:var(--muted); max-width:64ch; margin:0 0 22px; }
+  h2 { font-size:20px; margin:0 0 10px; }
+  h3 { font-size:15px; margin:20px 0 6px; }
+  p { margin:0 0 12px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; }
+  .fields { display:flex; flex-wrap:wrap; gap:14px 18px; align-items:flex-end; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field label { font-size:13px; color:var(--muted); font-weight:600; }
+  .field input[type="text"], .field select { font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); min-width:170px; }
+  .field input[type="text"]:focus-visible, .field select:focus-visible { outline:3px solid #8ab4c8; outline-offset:2px; }
+  .toggle { display:flex; gap:8px; align-items:center; font-size:14px; color:var(--muted); margin:14px 0 0; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none; }
+  .presets button { font:inherit; font-size:13px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--accent); border-radius:999px; padding:6px 12px; }
+  .presets button:hover { background:#eef4f8; }
+  .headline { display:flex; flex-wrap:wrap; gap:26px 40px; align-items:flex-end; }
+  .big { font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--accent2); }
+  .big small { display:block; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:22px; }
+  .stat { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#fbfdfe; }
+  .stat .k { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .stat .v { font-size:22px; font-weight:800; letter-spacing:-.02em; }
+  .stat .n { font-size:12px; color:var(--muted); }
+  .callout { border-left:4px solid var(--accent); background:#f2f7fa; border-radius:0 12px 12px 0; padding:12px 16px; margin:18px 0 0; font-size:15px; }
+  .callout strong { color:var(--ink); }
+  .ladder { margin-top:6px; }
+  .row { display:grid; grid-template-columns:64px 1fr 150px; gap:12px; align-items:center; padding:7px 0; border-bottom:1px solid #eef2f5; font-size:14px; }
+  .row:last-child { border-bottom:0; }
+  .row .rate { font-weight:800; }
+  .bar { height:12px; background:#eef2f5; border-radius:6px; overflow:hidden; }
+  .bar span { display:block; height:100%; background:#c9d8e2; }
+  .row.active .bar span { background:var(--accent); }
+  .row.active .rate { color:var(--accent2); }
+  .row .amt { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 4px; }
+  th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  tbody tr:last-child td { border-bottom:0; }
+  .scroll { overflow-x:auto; }
+  .note { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; color:var(--muted); font-size:14px; }
+  .note strong { color:var(--ink); }
+  .note ul { margin:8px 0 0; padding-left:20px; }
+  .btn { display:inline-block; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; border-radius:10px; padding:10px 14px; font-size:14px; border:1px solid var(--accent); }
+  .btn.secondary { background:#fff; color:var(--ink); border-color:var(--line); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:8px; }
+  .tool { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff; }
+  .tool a { font-weight:700; color:var(--accent); text-decoration:none; }
+  .tool p { font-size:13px; color:var(--muted); margin:4px 0 0; }
+  footer { margin-top:26px; color:var(--muted); font-size:12px; }
+  footer a { color:var(--accent); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="https://debitisleft.com/">Debit Is Left</a> &middot; 2027 tax year</div>
+  <h1>2027 Tax Brackets: Where You Land, and What the Next $1,000 Costs</h1>
+  <p class="lede">Seven rates, published by the IRS on November 5, 2026. Type an income and see the bracket you are actually in, the tax that produces, and how far you are from the next rate.</p>
+
+  <section class="panel" aria-labelledby="calc-h">
+    <h2 id="calc-h">Your 2027 numbers</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="income">Income for 2027 (before deductions)</label>
+        <input id="income" type="text" inputmode="numeric" value="100,000" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="status">Filing status</label>
+        <select id="status">
+          <option value="single">Single</option>
+          <option value="mfj">Married filing jointly</option>
+          <option value="mfs">Married filing separately</option>
+          <option value="hoh">Head of household</option>
+        </select>
+      </div>
+    </div>
+    <label class="toggle" for="already"><input id="already" type="checkbox"> This number is already taxable income (after deductions)</label>
+    <ul class="presets">
+      <li><button type="button" data-amount="50000">$50k</button></li>
+      <li><button type="button" data-amount="75000">$75k</button></li>
+      <li><button type="button" data-amount="100000">$100k</button></li>
+      <li><button type="button" data-amount="150000">$150k</button></li>
+      <li><button type="button" data-amount="250000">$250k</button></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-live="polite" id="result-panel">
+    <div class="headline">
+      <div class="big"><small>Your marginal rate</small><span id="marginal">22%</span></div>
+      <div>
+        <div style="font-size:14px;color:var(--muted)">Federal income tax, before credits</div>
+        <div style="font-size:30px;font-weight:800;letter-spacing:-.02em" id="total-tax">$12,890</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Taxable income</div><div class="v" id="taxable">$83,400</div><div class="n" id="deduction-note">after the $16,600 standard deduction</div></div>
+      <div class="stat"><div class="k">Effective rate</div><div class="v" id="effective">12.89%</div><div class="n">tax as a share of total income</div></div>
+      <div class="stat"><div class="k">Take-home after federal tax</div><div class="v" id="after">$87,110</div><div class="n">before FICA, state and credits</div></div>
+    </div>
+    <div class="callout" id="room"></div>
+    <div class="callout" id="next-slice" style="border-left-color:var(--accent2);background:#fdf6ef"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Your ladder through the 2027 brackets</h2>
+    <p style="font-size:14px;color:var(--muted)">Each bar is the share of your taxable income taxed at that rate. The highlighted row is the rate on your last dollar.</p>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <section class="panel">
+    <h2>The 2027 brackets, in full</h2>
+    <div class="scroll">
+      <table id="bracket-table">
+        <thead>
+          <tr><th>Rate</th><th>Single</th><th>Married filing jointly</th><th>Head of household</th><th>Married filing separately</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Brackets are thresholds of <em>taxable</em> income, not gross pay. Standard deduction for 2027: <strong>$16,600</strong> single and married filing separately, <strong>$33,200</strong> married filing jointly, <strong>$24,925</strong> head of household. Source: IRS Revenue Procedure 2026-35 and news release IR-2026-133.</p>
+    <h3>What else moved for 2027</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Item</th><th>2026</th><th>2027</th></tr></thead>
+        <tbody>
+          <tr><td>Standard deduction, married filing jointly</td><td>$32,200</td><td>$33,200</td></tr>
+          <tr><td>Standard deduction, single</td><td>$16,100</td><td>$16,600</td></tr>
+          <tr><td>Standard deduction, head of household</td><td>$24,150</td><td>$24,925</td></tr>
+          <tr><td>Child tax credit, maximum per child</td><td>$2,200</td><td>$2,300</td></tr>
+          <tr><td>Child tax credit, refundable portion</td><td>$1,700</td><td>$1,800</td></tr>
+          <tr><td>22% bracket opens (married filing jointly)</td><td>$100,800</td><td>$104,050</td></tr>
+          <tr><td>Annual gift exclusion</td><td>$19,000</td><td>$20,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>How the bracket math actually works</h2>
+    <p>A bracket is not a tax rate applied to everything you earn. It is the rate on the next slice. A single filer with $100,000 of income does not pay 22% of $100,000; after the standard deduction, $83,400 is taxable, and it is taxed in three slices: 10% on the first $12,800, 12% up to $52,025, and 22% on the rest. That is $12,890, or 12.89% of the original $100,000.</p>
+    <p>This is why a raise cannot push your take-home pay down through the brackets alone: only the dollars above a threshold face the higher rate, and every dollar below it is taxed exactly as before. What can reduce take-home pay is a phase-out &mdash; a credit, deduction or benefit that shrinks as income rises. That is a cliff to check separately, not a bracket.</p>
+    <p>The other trap is the calendar. The 2027 brackets apply to income earned in 2027 and land on the return you file in 2028. The return you file in 2027 still uses the 2026 brackets, which are a little narrower.</p>
+  </section>
+
+  <section class="panel note">
+    <strong>What this calculator does not include</strong>
+    <ul>
+      <li>Credits, including the $2,300 child tax credit ($1,800 refundable) and the earned income credit &mdash; they lower the tax shown here.</li>
+      <li>Itemized deductions, the qualified business income deduction, and above-the-line adjustments such as retirement contributions or the self-employed health insurance deduction.</li>
+      <li>Self-employment tax, the additional Medicare tax and the 3.8% net investment income tax, which sit outside the bracket schedule.</li>
+      <li>State and local income tax, and any alternative minimum tax.</li>
+    </ul>
+    <p style="margin-top:10px">It is a bracket calculator, not a tax return. For anything with a decision attached &mdash; a sale, an entity change, a retirement contribution &mdash; run the number with a preparer.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Keep the deadlines in view</h2>
+    <div class="tools">
+      <div class="tool"><a href="https://debitisleft.github.io/tools/tax-deadline-calendar/">2027 tax deadline calendar</a><p>Every federal filing and payment date for 2027, shifted for weekends and holidays, with subscribe buttons.</p></div>
+      <div class="tool"><a href="https://debitisleft.github.io/ea-ce-tracker/">EA CE tracker</a><p>Hours against the 72-hour cycle and 16-hour year, with the 31 CFR 10.6(h) records.</p></div>
+      <div class="tool"><a href="https://debitisleft.github.io/property-tax-protest-planner/">Texas property tax protest planner</a><p>Deadline, comparable-sales target and an evidence score for a Texas protest.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Figures: IRS news release <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts">IR-2026-133</a> (November 5, 2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Revenue Procedure 2026-35</a>, sections 3.01 and 3.15. Last reviewed December 11, 2026.</p>
+    <p>Calculation happens in your browser. Nothing you type is sent anywhere or stored. <a href="https://debitisleft.github.io/tools/">All free tools</a>.</p>
+  </footer>
+</div>
+
+<script src="brackets.js?v=20261211"></script>
+<script>
+(function () {
+  'use strict';
+  var B = window.TaxBrackets;
+  var $ = function (id) { return document.getElementById(id); };
+  var incomeEl = $('income'), statusEl = $('status'), alreadyEl = $('already');
+
+  function readIncome() {
+    var raw = String(incomeEl.value || '').replace(/[^0-9.]/g, '');
+    var n = parseFloat(raw);
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  function statusName(key) {
+    return B.STATUSES[key].label;
+  }
+
+  function renderTable() {
+    var tbody = document.querySelector('#bracket-table tbody');
+    var keys = ['single', 'mfj', 'hoh', 'mfs'];
+    var rows = '';
+    var ladders = keys.map(function (k) { return B.ladder(k); });
+    for (var i = 0; i < 7; i++) {
+      rows += '<tr><td><strong>' + ladders[0][i].rate + '%</strong></td>';
+      for (var j = 0; j < keys.length; j++) {
+        var row = ladders[j][i];
+        rows += '<td>' + (row.ceiling == null
+          ? 'over ' + B.money(row.floor)
+          : B.money(row.floor) + ' &ndash; ' + B.money(row.ceiling)) + '</td>';
+      }
+      rows += '</tr>';
+    }
+    tbody.innerHTML = rows;
+  }
+
+  function render() {
+    var result = B.explain(readIncome(), statusEl.value, { alreadyTaxable: alreadyEl.checked });
+    $('marginal').textContent = result.marginalRate + '%';
+    $('total-tax').textContent = B.money(result.tax);
+    $('taxable').textContent = B.money(result.taxable);
+    $('effective').textContent = B.pct(result.effectiveRate);
+    $('after').textContent = B.money(result.afterTax);
+    $('deduction-note').textContent = alreadyEl.checked || result.gross === 0
+      ? 'entered as already-taxable income'
+      : 'after the ' + B.money(result.deduction) + ' standard deduction';
+
+    var room = $('room');
+    if (result.roomToNext.amount == null) {
+      room.innerHTML = '<strong>No next bracket.</strong> You are in the top rate, so every additional dollar of taxable income is taxed at ' + result.marginalRate + '%.';
+    } else {
+      room.innerHTML = '<strong>' + B.money(result.roomToNext.amount) + ' of room</strong> before the ' +
+        result.roomToNext.nextRate + '% rate starts at ' + B.money(result.roomToNext.threshold) +
+        ' of taxable income' + (alreadyEl.checked ? '.' : ' &mdash; about ' + B.money(result.roomToNext.amount + (result.gross - result.taxable)) + ' of gross income at this deduction.');
+    }
+
+    $('next-slice').innerHTML = '<strong>The next $1,000</strong> of taxable income costs ' +
+      B.money(result.nextThousand) + ' in federal income tax at your current position (' +
+      B.pct(Math.round(result.nextThousand / 10 * 100) / 100) + ' of that $1,000).';
+
+    var max = Math.max.apply(null, result.layers.map(function (l) { return l.amount; })) || 1;
+    var ladderHtml = result.layers.map(function (layer) {
+      var width = Math.round((layer.amount / max) * 100);
+      var active = layer.rate === result.marginalRate && layer.amount > 0;
+      return '<div class="row' + (active ? ' active' : '') + '">' +
+        '<span class="rate">' + layer.rate + '%</span>' +
+        '<span class="bar"><span style="width:' + width + '%"></span></span>' +
+        '<span class="amt">' + (layer.amount > 0 ? B.money(layer.amount) + ' &middot; ' + B.money(layer.tax) : '&mdash;') + '</span>' +
+        '</div>';
+    }).join('');
+    $('ladder').innerHTML = ladderHtml;
+  }
+
+  function bindNumberInput() {
+    incomeEl.addEventListener('input', function () {
+      var caretFromEnd = incomeEl.value.length - (incomeEl.selectionStart || 0);
+      var digits = readIncome();
+      if (incomeEl.value !== '') {
+        incomeEl.value = digits ? digits.toLocaleString('en-US', { maximumFractionDigits: 0 }) : '';
+        var pos = Math.max(0, incomeEl.value.length - caretFromEnd);
+        try { incomeEl.setSelectionRange(pos, pos); } catch (e) {}
+      }
+      render();
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.presets button'), function (btn) {
+    btn.addEventListener('click', function () {
+      incomeEl.value = Number(btn.getAttribute('data-amount')).toLocaleString('en-US');
+      render();
+      incomeEl.focus();
+    });
+  });
+
+  incomeEl.addEventListener('blur', function () {
+    incomeEl.value = readIncome().toLocaleString('en-US', { maximumFractionDigits: 0 });
+    render();
+  });
+
+  statusEl.addEventListener('change', render);
+  alreadyEl.addEventListener('change', render);
+
+  renderTable();
+  bindNumberInput();
+  render();
+}());
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</body>
+</html>
