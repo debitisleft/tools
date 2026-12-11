@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Debit Is Left//Tax Deadline Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax deadlines: employer payroll
+X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines 
+ from Debit Is Left.
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:info-returns-recipient@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
+DESCRIPTION:Forms go to the people you paid or employed - the January 31 
+ date is about delivery\, not filing. Contractors paid $600 or more get a
+  1099-NEC. More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:1099-NEC\, 1099-MISC and W-2 to recipients
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:payroll-q4@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 941 (Q4 2026) and Form 940 (2026 FUTA)
+DESCRIPTION:Quarterly payroll return and the annual federal unemployment 
+ return for the year just ended. More: https://debitisleft.com/tools/calc
+ ulators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Form 941 (Q4 2026) and Form 940 (2026 FUTA)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:efile-information-returns@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Electronic filing deadline: 1099 series and W-2
+DESCRIPTION:Paper was due January 31\; electronic filing of 2026 informat
+ ion returns closes March 31. More: https://debitisleft.com/tools/calcula
+ tors/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Electronic filing deadline: 1099 series and W-2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:payroll-q1-2027@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Form 941 (Q1 2027)
+DESCRIPTION:Quarterly payroll return for January through March 2027. More
+ : https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Form 941 (Q1 2027)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

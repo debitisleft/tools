@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Tax Deadline Calendar: Federal Filing and Payment Dates</title>
+<meta name="description" content="Every 2027 federal tax deadline in one list - estimates, 1099-NEC, W-2, 1120-S, 1065, 1040, FBAR and EA continuing education - with a free calendar file that reminds you a week ahead.">
+<link rel="canonical" href="https://debitisleft.github.io/tools/tax-deadline-calendar/">
+<meta name="theme-color" content="#1f4f6b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Debit Is Left">
+<meta property="og:title" content="2027 Tax Deadline Calendar: Federal Filing and Payment Dates">
+<meta property="og:description" content="Every 2027 federal tax deadline, filtered to who you are, with a calendar file that reminds you a week ahead.">
+<meta property="og:url" content="https://debitisleft.github.io/tools/tax-deadline-calendar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 Tax Deadline Calendar: Federal Filing and Payment Dates">
+<meta name="twitter:description" content="Every 2027 federal tax deadline, filtered to who you are, with a calendar file that reminds you a week ahead.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027 Tax Deadline Calendar","url":"https://debitisleft.github.io/tools/tax-deadline-calendar/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Federal tax deadlines for 2027, filtered by taxpayer type, with downloadable calendar feeds that remind you a week before each due date.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Debit Is Left"}}
+</script>
+<style>
+  :root { --ink:#18242c; --muted:#5a6b76; --line:#dce5ea; --bg:#f5f8fa; --card:#fff; --accent:#1f4f6b; --accent2:#8a4b23; --warn:#8a3b23; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+  .brand { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .brand a { color:inherit; text-decoration:none; }
+  h1 { font-size:clamp(28px,4.6vw,42px); line-height:1.1; letter-spacing:-.02em; margin:8px 0 10px; }
+  .lede { font-size:18px; color:var(--muted); max-width:64ch; margin:0 0 22px; }
+  h2 { font-size:20px; margin:0 0 10px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; }
+  .who { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 0; padding:0; list-style:none; }
+  .who button { font:inherit; font-size:14px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:8px 14px; }
+  .who button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .who button:focus-visible, .btn:focus-visible { outline:3px solid #8ab4c8; outline-offset:2px; }
+  .hint { color:var(--muted); font-size:13px; margin:10px 0 0; }
+  .next { display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  .next .count { font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--accent2); line-height:1; }
+  .next .what { font-size:16px; }
+  .next .when { color:var(--muted); font-size:14px; }
+  .month { margin-top:22px; }
+  .month h3 { font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+  ul.deadlines { list-style:none; margin:0; padding:0; }
+  ul.deadlines li { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  ul.deadlines li.preparer { border-left-color:#1f5f8b; }
+  .date { font-weight:800; }
+  .shift { font-size:12px; color:var(--warn); font-weight:700; margin-left:6px; }
+  .title { display:block; font-weight:700; margin:2px 0 4px; }
+  .detail { color:var(--muted); font-size:14px; margin:0; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .btn { display:inline-block; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; border-radius:10px; padding:10px 14px; font-size:14px; border:1px solid var(--accent); }
+  .btn.secondary { background:#fff; color:var(--ink); border-color:var(--line); }
+  .note { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; color:var(--muted); font-size:14px; margin-top:18px; }
+  .note strong { color:var(--ink); }
+  .note ol { margin:8px 0 0; padding-left:20px; }
+  footer { margin-top:26px; color:var(--muted); font-size:12px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><a href="https://debitisleft.github.io/tools/">Debit Is Left Tools</a></div>
+    <h1>2027 tax deadline calendar</h1>
+    <p class="lede">Federal filing and payment dates for 2027, filtered to what actually applies to you. Take the calendar file and your phone reminds you a week before each one &mdash; which is the only part that has ever prevented a late fee.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="who-heading">
+      <h2 id="who-heading">Who is filing?</h2>
+      <ul class="who" id="profiles"></ul>
+      <p class="hint" id="who-hint">Pick one or more. Your choice stays in this browser.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="next-heading">
+      <h2 id="next-heading">Next up</h2>
+      <div class="next">
+        <div class="count" id="next-days">&mdash;</div>
+        <div>
+          <div class="what" id="next-title">Loading the calendar&hellip;</div>
+          <div class="when" id="next-when"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="feed-heading">
+      <h2 id="feed-heading">Put it in your calendar</h2>
+      <p class="hint" id="feed-hint">Download the file and open it, or paste the link into Google Calendar &rarr; Other calendars &rarr; From URL.</p>
+      <div class="actions" id="feeds"></div>
+    </section>
+
+    <div id="list" aria-live="polite"></div>
+  </main>
+
+  <div class="note">
+    <strong>How to subscribe (Google Calendar):</strong>
+    <ol>
+      <li>Copy the calendar link for your situation below.</li>
+      <li>In Google Calendar, choose <em>Other calendars &rarr; + &rarr; From URL</em> and paste it.</li>
+      <li>Every deadline then appears as an all-day event with a reminder seven days ahead. Apple Calendar and Outlook can subscribe to the same link.</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <strong>Two things the calendar cannot do.</strong> It is a planning aid, not advice: dates come from the Internal Revenue Code and IRS instructions, and a date that lands on a weekend or federal holiday is moved to the next business day in the file. An extension to file is never an extension to pay. If a deadline is close and the amount is large, talk to a CPA or EA.
+  </div>
+
+  <footer>&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision.</footer>
+</div>
+
+<script src="calendar.js?v=20261210"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalendar;
+  var KEY = 'dil.taxcal.profiles.v1';
+  var FEEDS = [
+    { key: 'individual', file: 'individual.ics', label: 'Individual' },
+    { key: 'soleprop', file: 'sole-prop.ics', label: 'Sole proprietor / 1099' },
+    { key: 'entity', file: 's-corp-partnership.ics', label: 'S corp or partnership' },
+    { key: 'employer', file: 'employer.ics', label: 'Employer payroll' },
+    { key: 'preparer', file: 'preparer.ics', label: 'Tax preparer' },
+    { key: '', file: 'all.ics', label: 'Everything' }
+  ];
+  var base = 'ics/';
+
+  var selected = load();
+  var profilesEl = document.getElementById('profiles');
+  var feedsEl = document.getElementById('feeds');
+  var listEl = document.getElementById('list');
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return ['individual'];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return ['individual'];
+      return arr.filter(function (k) { return C.PROFILES.some(function (p) { return p.key === k; }); });
+    } catch (e) { return ['individual']; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(selected)); } catch (e) {}
+  }
+
+  function renderProfiles() {
+    profilesEl.innerHTML = '';
+    C.PROFILES.forEach(function (p) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = p.label;
+      b.title = p.hint;
+      b.setAttribute('aria-pressed', selected.indexOf(p.key) !== -1 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        var i = selected.indexOf(p.key);
+        if (i === -1) selected.push(p.key); else selected.splice(i, 1);
+        if (!selected.length) selected = ['individual'];
+        save();
+        render();
+      });
+      li.appendChild(b);
+      profilesEl.appendChild(li);
+    });
+  }
+
+  function renderFeeds() {
+    feedsEl.innerHTML = '';
+    var feed = FEEDS.filter(function (f) { return !f.key || selected.indexOf(f.key) !== -1; });
+    feed.forEach(function (f) {
+      var a = document.createElement('a');
+      a.className = 'btn' + (f.key ? '' : ' secondary');
+      a.href = base + f.file;
+      a.setAttribute('download', '');
+      a.textContent = 'Download .ics: ' + f.label;
+      feedsEl.appendChild(a);
+    });
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn secondary';
+    copy.textContent = 'Copy calendar link';
+    copy.addEventListener('click', function () {
+      var url = location.href.replace(/index\.html$/, '') + base + (feed[0] ? feed[0].file : 'all.ics');
+      var done = function () {
+        copy.textContent = 'Link copied';
+        setTimeout(function () { copy.textContent = 'Copy calendar link'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+      } else {
+        window.prompt('Copy this link:', url);
+      }
+    });
+    feedsEl.appendChild(copy);
+  }
+
+  function fmt(iso) {
+    var d = new Date(iso + 'T00:00:00Z');
+    return d.toLocaleDateString(undefined, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function monthLabel(iso) {
+    return MONTHS[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(0, 4);
+  }
+
+  function renderList(events) {
+    listEl.innerHTML = '';
+    var current = '';
+    var ul = null;
+    events.forEach(function (e) {
+      var month = monthLabel(e.due);
+      if (month !== current) {
+        current = month;
+        var section = document.createElement('section');
+        section.className = 'month';
+        var h = document.createElement('h3');
+        h.textContent = month;
+        section.appendChild(h);
+        ul = document.createElement('ul');
+        ul.className = 'deadlines';
+        section.appendChild(ul);
+        listEl.appendChild(section);
+      }
+      var li = document.createElement('li');
+      if (e.who.indexOf('preparer') !== -1 && e.who.length === 1) li.className = 'preparer';
+      var date = document.createElement('span');
+      date.className = 'date';
+      date.textContent = fmt(e.due);
+      if (e.shifted) {
+        var s = document.createElement('span');
+        s.className = 'shift';
+        s.textContent = 'falls on ' + fmt(e.date) + ', moved to the next business day';
+        date.appendChild(s);
+      }
+      var title = document.createElement('span');
+      title.className = 'title';
+      title.textContent = e.title;
+      var detail = document.createElement('p');
+      detail.className = 'detail';
+      detail.textContent = e.detail;
+      li.appendChild(date);
+      li.appendChild(title);
+      li.appendChild(detail);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderNext(events) {
+    var next = C.nextDeadline(selected);
+    var days = next ? C.daysUntil(next.due) : null;
+    document.getElementById('next-days').textContent = next ? (days === 0 ? 'Today' : days + (days === 1 ? ' day' : ' days')) : '—';
+    document.getElementById('next-title').textContent = next ? next.title : 'No upcoming deadline in this calendar';
+    document.getElementById('next-when').textContent = next ? fmt(next.due) + ' · ' + next.detail : '';
+  }
+
+  function render() {
+    var events = C.eventsFor(selected);
+    renderProfiles();
+    renderFeeds();
+    renderNext(events);
+    renderList(events);
+    document.getElementById('who-hint').textContent = selected.length + ' selected · ' + events.length + ' deadlines shown · stays in this browser';
+  }
+
+  render();
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</body>
+</html>

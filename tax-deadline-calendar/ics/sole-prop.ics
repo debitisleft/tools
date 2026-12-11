@@ -1,0 +1,179 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Debit Is Left//Tax Deadline Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax deadlines: sole proprietor
+X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines 
+ from Debit Is Left.
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:est-q4-2026@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Q4 2026 estimated tax payment
+DESCRIPTION:Fourth quarter estimate for tax year 2026. Safe harbor: 90% o
+ f this year's tax or 100% of last year's (110% if 2026 AGI was over $150
+ \,000). More: https://debitisleft.github.io/tools/
+URL:https://debitisleft.github.io/tools/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Q4 2026 estimated tax payment
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:info-returns-recipient@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
+DESCRIPTION:Forms go to the people you paid or employed - the January 31 
+ date is about delivery\, not filing. Contractors paid $600 or more get a
+  1099-NEC. More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:1099-NEC\, 1099-MISC and W-2 to recipients
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:efile-information-returns@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Electronic filing deadline: 1099 series and W-2
+DESCRIPTION:Paper was due January 31\; electronic filing of 2026 informat
+ ion returns closes March 31. More: https://debitisleft.com/tools/calcula
+ tors/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Electronic filing deadline: 1099 series and W-2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:return-1040@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2026 individual return (1040) and balance due
+DESCRIPTION:An extension moves the filing date\, not the payment date. Sa
+ me day: the last day to fund a 2026 IRA or HSA contribution. More: https
+ ://debitisleft.github.io/tools/
+URL:https://debitisleft.github.io/tools/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:2026 individual return (1040) and balance due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fbar@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:FBAR (FinCEN 114)
+DESCRIPTION:Foreign accounts whose combined value topped $10\,000 at any 
+ point in 2026. The extension to October 15 is automatic - no form requir
+ ed. More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:FBAR (FinCEN 114)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:est-q1-2027@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Q1 2027 estimated tax payment
+DESCRIPTION:First estimate for the year you are filing in. Four equal dat
+ es\; a lump sum in April is late for the January and April installments.
+  More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Q1 2027 estimated tax payment
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:est-q2-2027@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Q2 2027 estimated tax payment
+DESCRIPTION:Second installment. The IRS treats each installment as its ow
+ n deadline\, so underpayment penalties accrue per quarter. More: https:/
+ /debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Q2 2027 estimated tax payment
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:est-q3-2027@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Q3 2027 estimated tax payment
+DESCRIPTION:Third installment\, due September 15. The payment covers June
+  through August income\, so a strong summer does not wait until January.
+  More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Q3 2027 estimated tax payment
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:extended-1040@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Extended 2026 individual and C corp returns
+DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
+ tomatic FBAR extension date. More: https://debitisleft.github.io/tools/
+URL:https://debitisleft.github.io/tools/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Extended 2026 individual and C corp returns
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:est-q4-2027@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20280118
+DTEND;VALUE=DATE:20280119
+SUMMARY:Q4 2027 estimated tax payment
+DESCRIPTION:Statutory date is January 15\, 2028\, which falls on a Saturd
+ ay\; the payment is due the next business day. More: https://debitisleft
+ .com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Q4 2027 estimated tax payment
+END:VALARM
+END:VEVENT
+END:VCALENDAR

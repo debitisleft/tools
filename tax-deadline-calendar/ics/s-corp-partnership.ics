@@ -1,0 +1,127 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Debit Is Left//Tax Deadline Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax deadlines: S corp or partnership
+X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines 
+ from Debit Is Left.
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:info-returns-recipient@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
+DESCRIPTION:Forms go to the people you paid or employed - the January 31 
+ date is about delivery\, not filing. Contractors paid $600 or more get a
+  1099-NEC. More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:1099-NEC\, 1099-MISC and W-2 to recipients
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entity-returns@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:S corp (1120-S) and partnership (1065) returns
+DESCRIPTION:Calendar-year entity returns\, or Form 7004 to extend to Sept
+ ember 15. A new entity electing S status for 2027 files Form 2553 by thi
+ s date. More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:S corp (1120-S) and partnership (1065) returns
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:efile-information-returns@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Electronic filing deadline: 1099 series and W-2
+DESCRIPTION:Paper was due January 31\; electronic filing of 2026 informat
+ ion returns closes March 31. More: https://debitisleft.com/tools/calcula
+ tors/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Electronic filing deadline: 1099 series and W-2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:return-1120@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:C corp return (1120)
+DESCRIPTION:Calendar-year C corporation return and payment\, or Form 7004
+  to extend to October 15. More: https://debitisleft.com/tools/calculator
+ s/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:C corp return (1120)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fbar@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:FBAR (FinCEN 114)
+DESCRIPTION:Foreign accounts whose combined value topped $10\,000 at any 
+ point in 2026. The extension to October 15 is automatic - no form requir
+ ed. More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:FBAR (FinCEN 114)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:extended-entity@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Extended S corp and partnership returns
+DESCRIPTION:Last day for a calendar-year 1120-S or 1065 that filed Form 7
+ 004 in March. More: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Extended S corp and partnership returns
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:extended-1040@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Extended 2026 individual and C corp returns
+DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
+ tomatic FBAR extension date. More: https://debitisleft.github.io/tools/
+URL:https://debitisleft.github.io/tools/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Extended 2026 individual and C corp returns
+END:VALARM
+END:VEVENT
+END:VCALENDAR

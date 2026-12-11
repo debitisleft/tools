@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Debit Is Left//Tax Deadline Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax deadlines: preparer
+X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines 
+ from Debit Is Left.
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:return-1040@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2026 individual return (1040) and balance due
+DESCRIPTION:An extension moves the filing date\, not the payment date. Sa
+ me day: the last day to fund a 2026 IRA or HSA contribution. More: https
+ ://debitisleft.github.io/tools/
+URL:https://debitisleft.github.io/tools/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:2026 individual return (1040) and balance due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:extended-1040@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Extended 2026 individual and C corp returns
+DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
+ tomatic FBAR extension date. More: https://debitisleft.github.io/tools/
+URL:https://debitisleft.github.io/tools/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Extended 2026 individual and C corp returns
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-ce-year@debitisleft.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:EA continuing education: 2027 minimum
+DESCRIPTION:At least 16 hours in the calendar year\, including 2 hours of
+  ethics\, per 31 CFR 10.6(e)(2). Hours do not carry between years. More:
+  https://debitisleft.github.io/ea-ce-tracker/
+URL:https://debitisleft.github.io/ea-ce-tracker/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:EA continuing education: 2027 minimum
+END:VALARM
+END:VEVENT
+END:VCALENDAR
