@@ -131,9 +131,9 @@ DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20280118
 DTEND;VALUE=DATE:20280119
 SUMMARY:Q4 2027 estimated tax payment
-DESCRIPTION:Statutory date is January 15\, 2028\, which falls on a Saturd
- ay\; the payment is due the next business day. More: https://debitisleft
- .com/tools/calculators/
+DESCRIPTION:January 15\, 2028 is a Saturday and the following Monday is M
+ artin Luther King Jr. Day\, so the payment is due Tuesday the 18th. More
+ : https://debitisleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

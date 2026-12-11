@@ -161,7 +161,7 @@
       date: '2028-01-15',
       title: 'Q4 2027 estimated tax payment',
       who: Object.freeze(['individual', 'soleprop']),
-      detail: 'Statutory date is January 15, 2028, which falls on a Saturday; the payment is due the next business day.',
+      detail: 'January 15, 2028 is a Saturday and the following Monday is Martin Luther King Jr. Day, so the payment is due Tuesday the 18th.',
       link: 'https://debitisleft.com/tools/calculators/'
     })
   ]);
