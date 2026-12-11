@@ -295,7 +295,7 @@
   // Subscribe URLs for one feed. `baseUrl` is the page URL the visitor is on, so a
   // white-label copy on another host produces links to its own feeds.
   function subscribeUrls(baseUrl, file, name) {
-    var base = String(baseUrl || '').replace(/index\.html.*$/, '');
+    var base = String(baseUrl || '').split('#')[0].split('?')[0].replace(/index\.html$/, '');
     if (base.charAt(base.length - 1) !== '/') base += '/';
     var url = base + 'ics/' + file;
     var enc = encodeURIComponent(url);
