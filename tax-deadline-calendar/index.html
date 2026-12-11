@@ -48,6 +48,13 @@
   .title { display:block; font-weight:700; margin:2px 0 4px; }
   .detail { color:var(--muted); font-size:14px; margin:0; }
   .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .feed { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; }
+  .feed-name { font-weight:700; font-size:14px; }
+  .feed-links { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .feed-links a { font-size:13px; }
+  .feed-links a.primary { background:var(--accent); color:#fff; font-weight:700; border-radius:8px; padding:7px 11px; text-decoration:none; }
+  .feed-links a.plain { color:var(--accent); text-decoration:underline; padding:7px 2px; }
+  .feed-all .feed-name { color:var(--muted); font-weight:600; }
   .btn { display:inline-block; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; border-radius:10px; padding:10px 14px; font-size:14px; border:1px solid var(--accent); }
   .btn.secondary { background:#fff; color:var(--ink); border-color:var(--line); }
   .note { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; color:var(--muted); font-size:14px; margin-top:18px; }
@@ -85,7 +92,7 @@
 
     <section class="panel" aria-labelledby="feed-heading">
       <h2 id="feed-heading">Put it in your calendar</h2>
-      <p class="hint" id="feed-hint">Download the file and open it, or paste the link into Google Calendar &rarr; Other calendars &rarr; From URL.</p>
+      <p class="hint" id="feed-hint">Subscribe once and the dates arrive on their own. The link is a live subscription, not a download &mdash; if a date is corrected, your calendar picks it up. Downloading is only for people whose app cannot subscribe.</p>
       <div class="actions" id="feeds"></div>
     </section>
 
@@ -93,12 +100,14 @@
   </main>
 
   <div class="note">
-    <strong>How to subscribe (Google Calendar):</strong>
+    <strong>Which button?</strong>
     <ol>
-      <li>Copy the calendar link for your situation below.</li>
-      <li>In Google Calendar, choose <em>Other calendars &rarr; + &rarr; From URL</em> and paste it.</li>
-      <li>Every deadline then appears as an all-day event with a reminder seven days ahead. Apple Calendar and Outlook can subscribe to the same link.</li>
+      <li><em>Google Calendar</em> opens Google's add-by-URL dialog with the feed already filled in &mdash; confirm, and the deadlines appear as all-day events with a seven-day reminder.</li>
+      <li><em>Outlook</em> opens Outlook's <em>Add calendar &rarr; Subscribe from web</em> screen. In the desktop app the same link goes under <em>Add calendar &rarr; From internet</em>.</li>
+      <li><em>Apple / other</em> hands the feed to your default calendar app; on iPhone and iPad it opens the subscribe screen directly.</li>
+      <li>If your app asks for the address instead, use <em>Copy link</em> and paste it wherever it takes a calendar URL.</li>
     </ol>
+    <p style="margin:10px 0 0">Each feed is a plain <code>.ics</code> file served from this page, so it also works in any calendar app that accepts a URL.</p>
   </div>
 
   <div class="note">
@@ -108,7 +117,7 @@
   <footer>&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision.</footer>
 </div>
 
-<script src="calendar.js?v=20261210"></script>
+<script src="calendar.js?v=20261211"></script>
 <script>
 (function () {
   'use strict';
@@ -122,8 +131,6 @@
     { key: 'preparer', file: 'preparer.ics', label: 'Tax preparer' },
     { key: '', file: 'all.ics', label: 'Everything' }
   ];
-  var base = 'ics/';
-
   var selected = load();
   var profilesEl = document.getElementById('profiles');
   var feedsEl = document.getElementById('feeds');
@@ -166,20 +173,32 @@
   function renderFeeds() {
     feedsEl.innerHTML = '';
     var feed = FEEDS.filter(function (f) { return !f.key || selected.indexOf(f.key) !== -1; });
+    var baseUrl = location.href.replace(/index\.html.*$/, '');
     feed.forEach(function (f) {
-      var a = document.createElement('a');
-      a.className = 'btn' + (f.key ? '' : ' secondary');
-      a.href = base + f.file;
-      a.setAttribute('download', '');
-      a.textContent = 'Download .ics: ' + f.label;
-      feedsEl.appendChild(a);
+      var u = C.subscribeUrls(baseUrl, f.file, '2027 tax deadlines - ' + f.label);
+      var card = document.createElement('div');
+      card.className = 'feed' + (f.key ? '' : ' feed-all');
+      var name = document.createElement('div');
+      name.className = 'feed-name';
+      name.textContent = f.label;
+      card.appendChild(name);
+      var links = document.createElement('div');
+      links.className = 'feed-links';
+      links.appendChild(subscribeLink(u.google, 'Google Calendar', 'primary', true));
+      links.appendChild(subscribeLink(u.outlook, 'Outlook', 'plain', true));
+      links.appendChild(subscribeLink(u.webcal, 'Apple / other', 'plain', false));
+      var dl = subscribeLink(u.url, 'Download', 'plain', false);
+      dl.setAttribute('download', '');
+      links.appendChild(dl);
+      card.appendChild(links);
+      feedsEl.appendChild(card);
     });
     var copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'btn secondary';
     copy.textContent = 'Copy calendar link';
     copy.addEventListener('click', function () {
-      var url = location.href.replace(/index\.html$/, '') + base + (feed[0] ? feed[0].file : 'all.ics');
+      var url = C.subscribeUrls(baseUrl, feed[0] ? feed[0].file : 'all.ics', '2027 tax deadlines').url;
       var done = function () {
         copy.textContent = 'Link copied';
         setTimeout(function () { copy.textContent = 'Copy calendar link'; }, 1800);
@@ -191,6 +210,18 @@
       }
     });
     feedsEl.appendChild(copy);
+  }
+
+  function subscribeLink(href, text, cls, newTab) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = text;
+    if (cls) a.className = cls;
+    if (newTab) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    return a;
   }
 
   function fmt(iso) {

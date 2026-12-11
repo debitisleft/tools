@@ -292,6 +292,22 @@
     return out.map(foldLine).join('\r\n') + '\r\n';
   }
 
+  // Subscribe URLs for one feed. `baseUrl` is the page URL the visitor is on, so a
+  // white-label copy on another host produces links to its own feeds.
+  function subscribeUrls(baseUrl, file, name) {
+    var base = String(baseUrl || '').replace(/index\.html.*$/, '');
+    if (base.charAt(base.length - 1) !== '/') base += '/';
+    var url = base + 'ics/' + file;
+    var enc = encodeURIComponent(url);
+    return {
+      url: url,
+      webcal: 'webcal://' + url.replace(/^https?:\/\//, ''),
+      google: 'https://calendar.google.com/calendar/render?cid=' + enc,
+      outlook: 'https://outlook.live.com/calendar/0/addfromweb?url=' + enc +
+        '&name=' + encodeURIComponent(name || 'Tax deadlines')
+    };
+  }
+
   function nextDeadline(profiles, fromDate) {
     var from = toISODate(fromDate || new Date());
     var list = eventsFor(profiles);
@@ -317,6 +333,7 @@
     eventsFor: eventsFor,
     icsEscape: icsEscape,
     icsFor: icsFor,
+    subscribeUrls: subscribeUrls,
     nextDeadline: nextDeadline,
     daysUntil: daysUntil
   };
