@@ -62,18 +62,41 @@
   .note ol { margin:8px 0 0; padding-left:20px; }
   footer { margin-top:26px; color:var(--muted); font-size:12px; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .attr { display:none; font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; margin:14px 0 0; }
+  .attr a { color:var(--accent); }
+  .embed-gen fieldset { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:0 0 12px; }
+  .embed-gen legend { font-size:13px; color:var(--muted); padding:0 6px; }
+  .embed-gen .opts { display:flex; flex-wrap:wrap; gap:8px 18px; }
+  .embed-gen .opts label { display:flex; gap:6px; align-items:center; font-size:14px; }
+  .embed-gen .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:0 0 10px; }
+  .embed-gen .row label { font-size:14px; }
+  .embed-gen select { font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .embed-gen textarea { width:100%; font-family:ui-monospace,Consolas,monospace; font-size:12px; line-height:1.5; border:1px solid var(--line); border-radius:10px; padding:10px; resize:vertical; min-height:80px; background:#fbfdfe; color:var(--ink); }
+  .embed-gen .preview { display:block; width:100%; height:420px; border:1px solid var(--line); border-radius:12px; background:#fff; margin-top:8px; }
+  html.embed body { background:#fff; }
+  html.embed .wrap { max-width:none; padding:12px 14px 16px; }
+  html.embed .site-head, html.embed #who-panel, html.embed .note, html.embed #embed-panel, html.embed .site-foot { display:none; }
+  html.embed .panel { border:0; background:transparent; padding:0; margin:0 0 14px; }
+  html.embed h2 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  html.embed .next .count { font-size:30px; }
+  html.embed .next .what { font-size:15px; }
+  html.embed ul.deadlines li { padding:10px 12px; margin-bottom:8px; }
+  html.embed .detail { font-size:13px; }
+  html.embed .feed { padding:10px 12px; width:100%; }
+  html.embed .hint { display:none; }
+  html.embed .attr { display:block; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="site-head">
     <div class="brand"><a href="https://debitisleft.github.io/tools/">Debit Is Left Tools</a></div>
     <h1>2027 tax deadline calendar</h1>
     <p class="lede">Federal filing and payment dates for 2027, filtered to what actually applies to you. Take the calendar file and your phone reminds you a week before each one &mdash; which is the only part that has ever prevented a late fee.</p>
   </header>
 
   <main>
-    <section class="panel" aria-labelledby="who-heading">
+    <section class="panel" id="who-panel" aria-labelledby="who-heading">
       <h2 id="who-heading">Who is filing?</h2>
       <ul class="who" id="profiles"></ul>
       <p class="hint" id="who-hint">Pick one or more. Your choice stays in this browser.</p>
@@ -93,10 +116,37 @@
     <section class="panel" aria-labelledby="feed-heading">
       <h2 id="feed-heading">Put it in your calendar</h2>
       <p class="hint" id="feed-hint">Subscribe once and the dates arrive on their own. The link is a live subscription, not a download &mdash; if a date is corrected, your calendar picks it up. Downloading is only for people whose app cannot subscribe.</p>
+      <p class="hint">Run a practice or a payroll service? <a href="#embed-panel">Put this calendar on your own site</a> &mdash; one line of HTML, free.</p>
       <div class="actions" id="feeds"></div>
     </section>
 
     <div id="list" aria-live="polite"></div>
+    <p class="attr">2027 tax deadline calendar by <a href="https://debitisleft.github.io/tools/tax-deadline-calendar/" target="_blank" rel="noopener">Debit Is Left</a> &middot; free to embed</p>
+
+    <section class="panel embed-gen" id="embed-panel" aria-labelledby="embed-heading">
+      <h2 id="embed-heading">Put this calendar on your site</h2>
+      <p class="hint">For bookkeepers, CPA practices, payroll providers and anyone whose clients keep asking when the next form is due. Paste one line of HTML into any page that accepts it &mdash; the dates, the business-day shifts and the subscribe buttons all update here, so the copy on your site never goes stale. Free, no account; the credit line is the whole price.</p>
+      <div class="row">
+        <label>Deadlines <select id="embed-scope">
+          <option value="all" selected>Everything (individual, business, payroll)</option>
+          <option value="individual">Individual taxpayer</option>
+          <option value="soleprop">Sole proprietor / 1099</option>
+          <option value="entity">S corp or partnership</option>
+          <option value="employer">Employer payroll</option>
+          <option value="preparer">Tax preparer</option>
+        </select></label>
+        <label>Height <select id="embed-height">
+          <option value="520">520 px</option>
+          <option value="760" selected>760 px</option>
+          <option value="1000">1000 px</option>
+          <option value="1400">1400 px</option>
+        </select></label>
+        <button type="button" class="btn secondary" id="embed-copy">Copy embed code</button>
+      </div>
+      <textarea id="embed-code" readonly aria-label="Embed code" spellcheck="false"></textarea>
+      <iframe id="embed-preview" class="preview" title="Embed preview" loading="lazy"></iframe>
+      <p class="hint">This is the live widget, not a mock-up. Give it 760 px to show every date without scrolling.</p>
+    </section>
   </main>
 
   <div class="note">
@@ -114,10 +164,10 @@
     <strong>What this calendar is not.</strong> It is a planning aid, not advice: dates follow the Internal Revenue Code and IRS instructions, and a date that lands on a weekend or federal holiday is moved to the next business day in the file. An extension to file is never an extension to pay. If a deadline is close and the amount is large, talk to a CPA or EA.
   </div>
 
-  <footer>&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision.</footer>
+  <footer class="site-foot">&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision.</footer>
 </div>
 
-<script src="calendar.js?v=20261211b"></script>
+<script src="calendar.js?v=20261211c"></script>
 <script>
 (function () {
   'use strict';
@@ -131,10 +181,22 @@
     { key: 'preparer', file: 'preparer.ics', label: 'Tax preparer' },
     { key: '', file: 'all.ics', label: 'Everything' }
   ];
-  var selected = load();
+  var params = new URLSearchParams(location.search);
+  var isEmbed = params.get('embed') === '1';
+  if (isEmbed) document.documentElement.classList.add('embed');
+  var embedKey = isEmbed ? embedScope(params) : '';
+  var allKeys = C.PROFILES.map(function (x) { return x.key; });
+  var selected = isEmbed ? (embedKey ? [embedKey] : allKeys) : load();
   var profilesEl = document.getElementById('profiles');
   var feedsEl = document.getElementById('feeds');
   var listEl = document.getElementById('list');
+
+  // One scope per embed keeps the widget honest: the dates listed and the feed it
+  // offers are always the same set.
+  function embedScope(p) {
+    var keys = C.normalizeProfiles(p.get('p') || '');
+    return keys.length === 1 ? keys[0] : '';
+  }
 
   function load() {
     try {
@@ -172,7 +234,14 @@
 
   function renderFeeds() {
     feedsEl.innerHTML = '';
-    var feed = FEEDS.filter(function (f) { return !f.key || selected.indexOf(f.key) !== -1; });
+    var feed;
+    if (isEmbed) {
+      feed = embedKey
+        ? FEEDS.filter(function (f) { return f.key === embedKey; })
+        : FEEDS.filter(function (f) { return !f.key; });
+    } else {
+      feed = FEEDS.filter(function (f) { return !f.key || selected.indexOf(f.key) !== -1; });
+    }
     var baseUrl = location.href.replace(/index\.html.*$/, '');
     feed.forEach(function (f) {
       var u = C.subscribeUrls(baseUrl, f.file, '2027 tax deadlines - ' + f.label);
@@ -193,6 +262,7 @@
       card.appendChild(links);
       feedsEl.appendChild(card);
     });
+    if (isEmbed) return;
     var copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'btn secondary';
@@ -287,14 +357,56 @@
 
   function render() {
     var events = C.eventsFor(selected);
-    renderProfiles();
+    if (!isEmbed) renderProfiles();
     renderFeeds();
     renderNext(events);
     renderList(events);
+    if (isEmbed) return;
     document.getElementById('who-hint').textContent = selected.length + ' selected · ' + events.length + ' deadlines shown · stays in this browser';
   }
 
+  function initEmbedPanel() {
+    var panel = document.getElementById('embed-panel');
+    if (!panel || isEmbed) return;
+    var scope = document.getElementById('embed-scope');
+    var heights = document.getElementById('embed-height');
+    var codeEl = document.getElementById('embed-code');
+    var preview = document.getElementById('embed-preview');
+    var copyBtn = document.getElementById('embed-copy');
+
+    function options() {
+      var key = scope.value;
+      return { profiles: key === 'all' ? [] : [key], height: Number(heights.value) };
+    }
+    function update() {
+      var opts = options();
+      codeEl.value = C.embedSnippet(location.href, opts);
+      preview.src = C.embedUrl(location.href, opts);
+      copyBtn.textContent = 'Copy embed code';
+    }
+    scope.addEventListener('change', update);
+    heights.addEventListener('change', update);
+    copyBtn.addEventListener('click', function () {
+      var snippet = C.embedSnippet(location.href, options());
+      var done = function () {
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () { copyBtn.textContent = 'Copy embed code'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(done, function () {
+          codeEl.focus();
+          codeEl.select();
+        });
+      } else {
+        codeEl.focus();
+        codeEl.select();
+      }
+    });
+    update();
+  }
+
   render();
+  initEmbedPanel();
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>

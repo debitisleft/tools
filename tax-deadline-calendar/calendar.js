@@ -292,11 +292,32 @@
     return out.map(foldLine).join('\r\n') + '\r\n';
   }
 
+  // The directory this page lives in: no query, no fragment, no index.html, and a
+  // trailing slash. Both feed links and embed snippets are built from it, so a copy
+  // of the page on another host points at its own files.
+  function basePath(baseUrl) {
+    var base = String(baseUrl || '').split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    if (base.charAt(base.length - 1) !== '/') base += '/';
+    return base;
+  }
+
+  // Accepts an array or a comma-separated string, drops unknown keys and returns
+  // them in the canonical profile order.
+  function normalizeProfiles(profiles) {
+    var wanted = Array.isArray(profiles) ? profiles
+      : (profiles ? String(profiles).split(',') : []);
+    wanted = wanted.map(function (p) { return String(p).trim(); });
+    var out = [];
+    PROFILES.forEach(function (p) {
+      if (wanted.indexOf(p.key) !== -1) out.push(p.key);
+    });
+    return out;
+  }
+
   // Subscribe URLs for one feed. `baseUrl` is the page URL the visitor is on, so a
   // white-label copy on another host produces links to its own feeds.
   function subscribeUrls(baseUrl, file, name) {
-    var base = String(baseUrl || '').split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    if (base.charAt(base.length - 1) !== '/') base += '/';
+    var base = basePath(baseUrl);
     var url = base + 'ics/' + file;
     var enc = encodeURIComponent(url);
     return {
@@ -306,6 +327,30 @@
       outlook: 'https://outlook.live.com/calendar/0/addfromweb?url=' + enc +
         '&name=' + encodeURIComponent(name || 'Tax deadlines')
     };
+  }
+
+  // Address of the same page in embed mode. All profiles is the default, so the
+  // parameter is only written when the set is narrower than that.
+  function embedUrl(baseUrl, options) {
+    var opts = options || {};
+    var keys = normalizeProfiles(opts.profiles);
+    var url = basePath(baseUrl) + '?embed=1';
+    if (keys.length && keys.length < PROFILES.length) url += '&p=' + keys.join(',');
+    return url;
+  }
+
+  // Copy-paste iframe for a firm's own site. Height is clamped so a typo cannot
+  // produce a 40,000px frame, and the src is attribute-escaped.
+  function embedSnippet(baseUrl, options) {
+    var opts = options || {};
+    var height = Math.round(Number(opts.height) || 760);
+    if (!isFinite(height)) height = 760;
+    height = Math.max(360, Math.min(2200, height));
+    var src = embedUrl(baseUrl, opts).replace(/&/g, '&amp;');
+    var title = String(opts.title || '2027 federal tax deadlines')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return '<iframe src="' + src + '" width="100%" height="' + height + '"' +
+      ' style="border:0;max-width:100%" loading="lazy" title="' + title + '"></iframe>';
   }
 
   function nextDeadline(profiles, fromDate) {
@@ -333,7 +378,11 @@
     eventsFor: eventsFor,
     icsEscape: icsEscape,
     icsFor: icsFor,
+    basePath: basePath,
+    normalizeProfiles: normalizeProfiles,
     subscribeUrls: subscribeUrls,
+    embedUrl: embedUrl,
+    embedSnippet: embedSnippet,
     nextDeadline: nextDeadline,
     daysUntil: daysUntil
   };

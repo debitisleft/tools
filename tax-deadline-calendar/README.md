@@ -19,12 +19,28 @@ event reappears four times a year with our link in the description.
   7503), profile filtering, and RFC 5545 generation. UMD: `window.TaxCalendar` in the
   browser, `module.exports` in Node.
 - `index.html` - the page. Profile chips, next-deadline countdown, month-grouped list,
-  and per-profile feed links. No network calls, no accounts; the selection is stored
-  in `localStorage` only.
+  per-profile feed links, and an embed generator for firms. No network calls, no
+  accounts; the selection is stored in `localStorage` only.
 - `scripts/build-ics.mjs` - writes the six static feeds in `ics/` from the engine, so
   the page, the feeds and the tests cannot drift.
-- `tests/calendar.test.js` - 10 tests: shifting rules, data integrity, ICS structure,
-  line folding, UID stability, next-deadline logic.
+- `tests/calendar.test.js` - 17 tests: shifting rules, data integrity, ICS structure,
+  line folding, UID stability, next-deadline logic, profile normalization, embed URLs
+  and snippet escaping.
+
+## Embed mode
+
+`?embed=1` renders the same page as a widget for another site: header, profile chips,
+notes and the generator are hidden, the list keeps its month groups, and the feed row
+is reduced to the one feed matching the scope. `?embed=1&p=employer` narrows it to a
+single profile; no `p` means everything. An attribution line is the only requirement.
+
+`Engine.embedSnippet(baseUrl, {profiles, height, title})` returns the copy-paste
+iframe. It shares `basePath()` with `subscribeUrls()`, so a white-label or embedded
+copy points at its own `ics/` directory, and a query string on the page URL cannot
+break it. Height is clamped to 360-2200 px.
+
+The page's "Put this calendar on your site" panel renders the live widget in an
+iframe, so an editor sees exactly what their readers will see before pasting.
 
 ## Rules encoded
 
