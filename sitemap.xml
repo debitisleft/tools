@@ -13,6 +13,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://debitisleft.github.io/tools/yearend-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://debitisleft.github.io/tools/tax-bracket-explorer/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
