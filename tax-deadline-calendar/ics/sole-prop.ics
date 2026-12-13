@@ -9,13 +9,15 @@ X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:est-q4-2026@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Q4 2026 estimated tax payment
 DESCRIPTION:Fourth quarter estimate for tax year 2026. Safe harbor: 90% o
  f this year's tax or 100% of last year's (110% if 2026 AGI was over $150
- \,000). More: https://debitisleft.github.io/tools/
+ \,000). If you miss it: the charge is interest\, not a flat penalty\, an
+ d it runs from the installment date. Pay what you can now - the clock st
+ ops when the payment lands. More: https://debitisleft.github.io/tools/
 URL:https://debitisleft.github.io/tools/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -26,13 +28,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:info-returns-recipient@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
-DESCRIPTION:Forms go to the people you paid or employed - the January 31 
- date is about delivery\, not filing. Contractors paid $600 or more get a
-  1099-NEC. More: https://debitisleft.com/tools/calculators/
+DESCRIPTION:Forms go to the people you paid or employed\, and the same da
+ te sends 1099-NEC and W-2 to the IRS and Social Security\, paper or elec
+ tronic. For 2026 payments the 1099-NEC threshold is $2\,000\, not the ol
+ d $600 (OBBBA 70433\, IRC 6041). If you miss it: there is no extension f
+ or getting forms to recipients. Penalties under 26 USC 6721 and 6722 are
+  assessed per form\, so send what is ready and correct the rest. More: h
+ ttps://debitisleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -42,14 +48,37 @@ DESCRIPTION:1099-NEC\, 1099-MISC and W-2 to recipients
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:info-returns-paper@debitisleft.github.io
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
+DESCRIPTION:The February 28 date is only for 1099s filed on paper\, with 
+ Form 1096 as the cover sheet - and paper is closed at 10 or more informa
+ tion returns\, where e-filing is required. 1099-NEC and W-2 are not on t
+ his date\; they were due January 31. If you miss it: file electronically
+  by March 31 instead of mailing late\, because paper has no extension. M
+ ore: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:efile-information-returns@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Electronic filing deadline: 1099 series and W-2
-DESCRIPTION:Paper was due January 31\; electronic filing of 2026 informat
- ion returns closes March 31. More: https://debitisleft.com/tools/calcula
- tors/
+DESCRIPTION:The electronic filing window for 2026 information returns clo
+ ses March 31. Paper 1099-MISC and the rest of the series were due Februa
+ ry 28\; 1099-NEC and W-2 were due January 31. If you miss it: the forms 
+ are late with the IRS even when recipients already have theirs\, and 672
+ 1 and 6722 penalties are per form. More: https://debitisleft.com/tools/c
+ alculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -60,13 +89,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:return-1040@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:2026 individual return (1040) and balance due
 DESCRIPTION:An extension moves the filing date\, not the payment date. Sa
- me day: the last day to fund a 2026 IRA or HSA contribution. More: https
- ://debitisleft.github.io/tools/
+ me day: the last day to fund a 2026 IRA or HSA contribution. If you miss
+  it: Form 4868 moves filing six months. 26 USC 6651 adds 5% a month for 
+ filing late and 0.5% a month for paying late\, and the balance is still 
+ due April 15. More: https://debitisleft.github.io/tools/
 URL:https://debitisleft.github.io/tools/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -77,13 +108,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fbar@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:FBAR (FinCEN 114)
 DESCRIPTION:Foreign accounts whose combined value topped $10\,000 at any 
  point in 2026. The extension to October 15 is automatic - no form requir
- ed. More: https://debitisleft.com/tools/calculators/
+ ed. If you miss it: the penalty is not capped by the tax you owe - a wil
+ lful violation can cost more than the account holds. More: https://debit
+ isleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -94,13 +127,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q1-2027@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Q1 2027 estimated tax payment
 DESCRIPTION:First estimate for the year you are filing in. Four equal dat
  es\; a lump sum in April is late for the January and April installments.
-  More: https://debitisleft.com/tools/calculators/
+  If you miss it: each installment is judged on its own date\, so paying 
+ double in June does not repair April. Form 2210 at filing computes the c
+ harge. More: https://debitisleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -111,13 +146,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q2-2027@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:Q2 2027 estimated tax payment
 DESCRIPTION:Second installment. The IRS treats each installment as its ow
- n deadline\, so underpayment penalties accrue per quarter. More: https:/
- /debitisleft.com/tools/calculators/
+ n deadline\, so underpayment penalties accrue per quarter. If you miss i
+ t: the charge runs from June 15 until paid\, and the September 15 instal
+ lment is still due on its own date. More: https://debitisleft.com/tools/
+ calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -128,13 +165,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q3-2027@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:Q3 2027 estimated tax payment
 DESCRIPTION:Third installment\, due September 15. The payment covers June
   through August income\, so a strong summer does not wait until January.
-  More: https://debitisleft.com/tools/calculators/
+  If you miss it: the charge runs from September 15\, and a January payme
+ nt does not rewind it. More: https://debitisleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -145,12 +183,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:extended-1040@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Extended 2026 individual and C corp returns
 DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
- tomatic FBAR extension date. More: https://debitisleft.github.io/tools/
+ tomatic FBAR extension date. If you miss it: there is no further extensi
+ on. File what is complete and amend - that is far cheaper than not filin
+ g at all. More: https://debitisleft.github.io/tools/
 URL:https://debitisleft.github.io/tools/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -161,13 +201,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q4-2027@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20280118
 DTEND;VALUE=DATE:20280119
 SUMMARY:Q4 2027 estimated tax payment
 DESCRIPTION:January 15\, 2028 is a Saturday and the following Monday is M
- artin Luther King Jr. Day\, so the payment is due Tuesday the 18th. More
- : https://debitisleft.com/tools/calculators/
+ artin Luther King Jr. Day\, so the payment is due Tuesday the 18th. If y
+ ou miss it: the charge runs from the due date in January\, so paying wit
+ h the April return is already late. More: https://debitisleft.com/tools/
+ calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

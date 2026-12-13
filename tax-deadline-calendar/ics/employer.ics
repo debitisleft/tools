@@ -9,13 +9,17 @@ X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:info-returns-recipient@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
-DESCRIPTION:Forms go to the people you paid or employed - the January 31 
- date is about delivery\, not filing. Contractors paid $600 or more get a
-  1099-NEC. More: https://debitisleft.com/tools/calculators/
+DESCRIPTION:Forms go to the people you paid or employed\, and the same da
+ te sends 1099-NEC and W-2 to the IRS and Social Security\, paper or elec
+ tronic. For 2026 payments the 1099-NEC threshold is $2\,000\, not the ol
+ d $600 (OBBBA 70433\, IRC 6041). If you miss it: there is no extension f
+ or getting forms to recipients. Penalties under 26 USC 6721 and 6722 are
+  assessed per form\, so send what is ready and correct the rest. More: h
+ ttps://debitisleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -26,13 +30,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:payroll-q4@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Form 941 (Q4 2026) and Form 940 (2026 FUTA)
 DESCRIPTION:Quarterly payroll return and the annual federal unemployment 
- return for the year just ended. More: https://debitisleft.com/tools/calc
- ulators/
+ return for the year just ended. If you miss it: file the return even wit
+ hout the money. Failure to file and failure to deposit are separate pena
+ lties and both run from the original date. More: https://debitisleft.com
+ /tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -42,14 +48,37 @@ DESCRIPTION:Form 941 (Q4 2026) and Form 940 (2026 FUTA)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:info-returns-paper@debitisleft.github.io
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
+DESCRIPTION:The February 28 date is only for 1099s filed on paper\, with 
+ Form 1096 as the cover sheet - and paper is closed at 10 or more informa
+ tion returns\, where e-filing is required. 1099-NEC and W-2 are not on t
+ his date\; they were due January 31. If you miss it: file electronically
+  by March 31 instead of mailing late\, because paper has no extension. M
+ ore: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:efile-information-returns@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Electronic filing deadline: 1099 series and W-2
-DESCRIPTION:Paper was due January 31\; electronic filing of 2026 informat
- ion returns closes March 31. More: https://debitisleft.com/tools/calcula
- tors/
+DESCRIPTION:The electronic filing window for 2026 information returns clo
+ ses March 31. Paper 1099-MISC and the rest of the series were due Februa
+ ry 28\; 1099-NEC and W-2 were due January 31. If you miss it: the forms 
+ are late with the IRS even when recipients already have theirs\, and 672
+ 1 and 6722 penalties are per form. More: https://debitisleft.com/tools/c
+ alculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -60,18 +89,57 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:payroll-q1-2027@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Form 941 (Q1 2027)
-DESCRIPTION:Quarterly payroll return for January through March 2027. More
- : https://debitisleft.com/tools/calculators/
+DESCRIPTION:Quarterly payroll return for January through March 2027. If y
+ ou miss it: file even without the money\, because failure to file and fa
+ ilure to deposit are separate penalties. More: https://debitisleft.com/t
+ ools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P7D
 ACTION:DISPLAY
 DESCRIPTION:Form 941 (Q1 2027)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:payroll-q2-2027@debitisleft.github.io
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Form 941 (Q2 2027)
+DESCRIPTION:Quarterly payroll return for April through June 2027\, with t
+ he deposits for that quarter already due. If you miss it: the repair is 
+ the same every quarter - file late with a statement\, pay what you can\,
+  and expect both the filing and the deposit penalty. More: https://debit
+ isleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Form 941 (Q2 2027)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:payroll-q3-2027@debitisleft.github.io
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Form 941 (Q3 2027)
+DESCRIPTION:Quarterly payroll return for July through September 2027. If 
+ you miss it: file the return even if you cannot pay it - the deposit pen
+ alty is computed separately and keeps growing. More: https://debitisleft
+ .com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Form 941 (Q3 2027)
 END:VALARM
 END:VEVENT
 END:VCALENDAR

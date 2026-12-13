@@ -47,6 +47,7 @@
   .shift { font-size:12px; color:var(--warn); font-weight:700; margin-left:6px; }
   .title { display:block; font-weight:700; margin:2px 0 4px; }
   .detail { color:var(--muted); font-size:14px; margin:0; }
+  .miss { color:var(--warn); font-size:13.5px; margin:6px 0 0; }
   .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
   .feed { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; }
   .feed-name { font-weight:700; font-size:14px; }
@@ -82,6 +83,7 @@
   html.embed .next .what { font-size:15px; }
   html.embed ul.deadlines li { padding:10px 12px; margin-bottom:8px; }
   html.embed .detail { font-size:13px; }
+  html.embed .miss { font-size:12.5px; }
   html.embed .feed { padding:10px 12px; width:100%; }
   html.embed .hint { display:none; }
   html.embed .attr { display:block; }
@@ -92,7 +94,7 @@
   <header class="site-head">
     <div class="brand"><a href="https://debitisleft.github.io/tools/">Debit Is Left Tools</a></div>
     <h1>2027 tax deadline calendar</h1>
-    <p class="lede">Federal filing and payment dates for 2027, filtered to what actually applies to you. Take the calendar file and your phone reminds you a week before each one &mdash; which is the only part that has ever prevented a late fee.</p>
+    <p class="lede">Federal filing and payment dates for 2027, filtered to what actually applies to you &mdash; and for each one, what to file if you have already missed it. Take the calendar file and your phone reminds you a week ahead, which is the only part that has ever prevented a late fee.</p>
   </header>
 
   <main>
@@ -168,7 +170,7 @@
   <footer class="site-foot">&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision. Working out what you will owe? <a href="https://debitisleft.github.io/tools/tax-bracket-explorer/">The 2027 bracket calculator</a> shows your rate and your actual tax.</footer>
 </div>
 
-<script src="calendar.js?v=20261211c"></script>
+<script src="calendar.js?v=20261213a"></script>
 <script>
 (function () {
   'use strict';
@@ -344,6 +346,12 @@
       li.appendChild(date);
       li.appendChild(title);
       li.appendChild(detail);
+      if (e.miss) {
+        var miss = document.createElement('p');
+        miss.className = 'miss';
+        miss.textContent = e.miss;
+        li.appendChild(miss);
+      }
       ul.appendChild(li);
     });
   }

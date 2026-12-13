@@ -9,13 +9,17 @@ X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:info-returns-recipient@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
-DESCRIPTION:Forms go to the people you paid or employed - the January 31 
- date is about delivery\, not filing. Contractors paid $600 or more get a
-  1099-NEC. More: https://debitisleft.com/tools/calculators/
+DESCRIPTION:Forms go to the people you paid or employed\, and the same da
+ te sends 1099-NEC and W-2 to the IRS and Social Security\, paper or elec
+ tronic. For 2026 payments the 1099-NEC threshold is $2\,000\, not the ol
+ d $600 (OBBBA 70433\, IRC 6041). If you miss it: there is no extension f
+ or getting forms to recipients. Penalties under 26 USC 6721 and 6722 are
+  assessed per form\, so send what is ready and correct the rest. More: h
+ ttps://debitisleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -25,14 +29,37 @@ DESCRIPTION:1099-NEC\, 1099-MISC and W-2 to recipients
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:info-returns-paper@debitisleft.github.io
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
+DESCRIPTION:The February 28 date is only for 1099s filed on paper\, with 
+ Form 1096 as the cover sheet - and paper is closed at 10 or more informa
+ tion returns\, where e-filing is required. 1099-NEC and W-2 are not on t
+ his date\; they were due January 31. If you miss it: file electronically
+  by March 31 instead of mailing late\, because paper has no extension. M
+ ore: https://debitisleft.com/tools/calculators/
+URL:https://debitisleft.com/tools/calculators/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:entity-returns@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:S corp (1120-S) and partnership (1065) returns
 DESCRIPTION:Calendar-year entity returns\, or Form 7004 to extend to Sept
  ember 15. A new entity electing S status for 2027 files Form 2553 by thi
- s date. More: https://debitisleft.com/tools/calculators/
+ s date. If you miss it: Form 7004 buys six months\, not the tax. A misse
+ d Form 2553 election is the expensive one - the entity is taxed as a C c
+ orporation for the year. More: https://debitisleft.com/tools/calculators
+ /
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -43,13 +70,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:efile-information-returns@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Electronic filing deadline: 1099 series and W-2
-DESCRIPTION:Paper was due January 31\; electronic filing of 2026 informat
- ion returns closes March 31. More: https://debitisleft.com/tools/calcula
- tors/
+DESCRIPTION:The electronic filing window for 2026 information returns clo
+ ses March 31. Paper 1099-MISC and the rest of the series were due Februa
+ ry 28\; 1099-NEC and W-2 were due January 31. If you miss it: the forms 
+ are late with the IRS even when recipients already have theirs\, and 672
+ 1 and 6722 penalties are per form. More: https://debitisleft.com/tools/c
+ alculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -60,13 +90,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:return-1120@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:C corp return (1120)
 DESCRIPTION:Calendar-year C corporation return and payment\, or Form 7004
-  to extend to October 15. More: https://debitisleft.com/tools/calculator
- s/
+  to extend to October 15. If you miss it: Form 7004 extends the return t
+ o October 15\, but the tax was due April 15 and interest starts there. M
+ ore: https://debitisleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -77,13 +108,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fbar@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:FBAR (FinCEN 114)
 DESCRIPTION:Foreign accounts whose combined value topped $10\,000 at any 
  point in 2026. The extension to October 15 is automatic - no form requir
- ed. More: https://debitisleft.com/tools/calculators/
+ ed. If you miss it: the penalty is not capped by the tax you owe - a wil
+ lful violation can cost more than the account holds. More: https://debit
+ isleft.com/tools/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -94,12 +127,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:extended-entity@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:Extended S corp and partnership returns
 DESCRIPTION:Last day for a calendar-year 1120-S or 1065 that filed Form 7
- 004 in March. More: https://debitisleft.com/tools/calculators/
+ 004 in March. If you miss it: this is the last date. A calendar-year 112
+ 0-S or 1065 gets no second extension. More: https://debitisleft.com/tool
+ s/calculators/
 URL:https://debitisleft.com/tools/calculators/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -110,12 +145,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:extended-1040@debitisleft.github.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Extended 2026 individual and C corp returns
 DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
- tomatic FBAR extension date. More: https://debitisleft.github.io/tools/
+ tomatic FBAR extension date. If you miss it: there is no further extensi
+ on. File what is complete and amend - that is far cheaper than not filin
+ g at all. More: https://debitisleft.github.io/tools/
 URL:https://debitisleft.github.io/tools/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

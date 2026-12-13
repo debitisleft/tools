@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const s = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const checks = {
   'dead base var removed': !s.includes("var base = 'ics/'"),
-  'script version bumped': s.includes('calendar.js?v=20261211c'),
+  'script version bumped': s.includes('calendar.js?v=20261213a'),
   'subscribe helper wired': s.includes('C.subscribeUrls(baseUrl'),
   'intro copy present': s.includes('live subscription, not a download'),
   'four link types': ['Google Calendar', 'Outlook', 'Apple / other', 'Download'].every((t) => s.includes(t)),
@@ -13,6 +13,7 @@ const checks = {
   'embed uses engine': s.includes('C.embedSnippet(') && s.includes('C.embedUrl('),
   'embed mode styles': s.includes('html.embed #embed-panel'),
   'attribution line': s.includes('free to embed'),
+  'miss line rendered': s.includes("miss.className = 'miss'") && s.includes("e.miss"),
   'no stray CRLF': !s.includes('\r\n'),
 };
 let bad = 0;

@@ -42,6 +42,7 @@
       title: 'Q4 2026 estimated tax payment',
       who: Object.freeze(['individual', 'soleprop']),
       detail: 'Fourth quarter estimate for tax year 2026. Safe harbor: 90% of this year\'s tax or 100% of last year\'s (110% if 2026 AGI was over $150,000).',
+      miss: 'If you miss it: the charge is interest, not a flat penalty, and it runs from the installment date. Pay what you can now - the clock stops when the payment lands.',
       link: 'https://debitisleft.github.io/tools/'
     }),
     Object.freeze({
@@ -49,7 +50,8 @@
       date: '2027-01-31',
       title: '1099-NEC, 1099-MISC and W-2 to recipients',
       who: Object.freeze(['soleprop', 'entity', 'employer']),
-      detail: 'Forms go to the people you paid or employed - the January 31 date is about delivery, not filing. Contractors paid $600 or more get a 1099-NEC.',
+      detail: 'Forms go to the people you paid or employed, and the same date sends 1099-NEC and W-2 to the IRS and Social Security, paper or electronic. For 2026 payments the 1099-NEC threshold is $2,000, not the old $600 (OBBBA 70433, IRC 6041).',
+      miss: 'If you miss it: there is no extension for getting forms to recipients. Penalties under 26 USC 6721 and 6722 are assessed per form, so send what is ready and correct the rest.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -58,6 +60,16 @@
       title: 'Form 941 (Q4 2026) and Form 940 (2026 FUTA)',
       who: Object.freeze(['employer']),
       detail: 'Quarterly payroll return and the annual federal unemployment return for the year just ended.',
+      miss: 'If you miss it: file the return even without the money. Failure to file and failure to deposit are separate penalties and both run from the original date.',
+      link: 'https://debitisleft.com/tools/calculators/'
+    }),
+    Object.freeze({
+      id: 'info-returns-paper',
+      date: '2027-02-28',
+      title: 'Paper 1099 series (MISC, INT, DIV, R, S) with Form 1096',
+      who: Object.freeze(['soleprop', 'entity', 'employer']),
+      detail: 'The February 28 date is only for 1099s filed on paper, with Form 1096 as the cover sheet - and paper is closed at 10 or more information returns, where e-filing is required. 1099-NEC and W-2 are not on this date; they were due January 31.',
+      miss: 'If you miss it: file electronically by March 31 instead of mailing late, because paper has no extension.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -66,6 +78,7 @@
       title: 'S corp (1120-S) and partnership (1065) returns',
       who: Object.freeze(['entity']),
       detail: 'Calendar-year entity returns, or Form 7004 to extend to September 15. A new entity electing S status for 2027 files Form 2553 by this date.',
+      miss: 'If you miss it: Form 7004 buys six months, not the tax. A missed Form 2553 election is the expensive one - the entity is taxed as a C corporation for the year.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -73,7 +86,8 @@
       date: '2027-03-31',
       title: 'Electronic filing deadline: 1099 series and W-2',
       who: Object.freeze(['soleprop', 'entity', 'employer']),
-      detail: 'Paper was due January 31; electronic filing of 2026 information returns closes March 31.',
+      detail: 'The electronic filing window for 2026 information returns closes March 31. Paper 1099-MISC and the rest of the series were due February 28; 1099-NEC and W-2 were due January 31.',
+      miss: 'If you miss it: the forms are late with the IRS even when recipients already have theirs, and 6721 and 6722 penalties are per form.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -82,6 +96,7 @@
       title: '2026 individual return (1040) and balance due',
       who: Object.freeze(['individual', 'soleprop', 'preparer']),
       detail: 'An extension moves the filing date, not the payment date. Same day: the last day to fund a 2026 IRA or HSA contribution.',
+      miss: 'If you miss it: Form 4868 moves filing six months. 26 USC 6651 adds 5% a month for filing late and 0.5% a month for paying late, and the balance is still due April 15.',
       link: 'https://debitisleft.github.io/tools/'
     }),
     Object.freeze({
@@ -90,6 +105,7 @@
       title: 'C corp return (1120)',
       who: Object.freeze(['entity']),
       detail: 'Calendar-year C corporation return and payment, or Form 7004 to extend to October 15.',
+      miss: 'If you miss it: Form 7004 extends the return to October 15, but the tax was due April 15 and interest starts there.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -98,6 +114,7 @@
       title: 'FBAR (FinCEN 114)',
       who: Object.freeze(['individual', 'soleprop', 'entity']),
       detail: 'Foreign accounts whose combined value topped $10,000 at any point in 2026. The extension to October 15 is automatic - no form required.',
+      miss: 'If you miss it: the penalty is not capped by the tax you owe - a willful violation can cost more than the account holds.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -106,6 +123,7 @@
       title: 'Q1 2027 estimated tax payment',
       who: Object.freeze(['individual', 'soleprop']),
       detail: 'First estimate for the year you are filing in. Four equal dates; a lump sum in April is late for the January and April installments.',
+      miss: 'If you miss it: each installment is judged on its own date, so paying double in June does not repair April. Form 2210 at filing computes the charge.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -114,6 +132,7 @@
       title: 'Form 941 (Q1 2027)',
       who: Object.freeze(['employer']),
       detail: 'Quarterly payroll return for January through March 2027.',
+      miss: 'If you miss it: file even without the money, because failure to file and failure to deposit are separate penalties.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -122,6 +141,16 @@
       title: 'Q2 2027 estimated tax payment',
       who: Object.freeze(['individual', 'soleprop']),
       detail: 'Second installment. The IRS treats each installment as its own deadline, so underpayment penalties accrue per quarter.',
+      miss: 'If you miss it: the charge runs from June 15 until paid, and the September 15 installment is still due on its own date.',
+      link: 'https://debitisleft.com/tools/calculators/'
+    }),
+    Object.freeze({
+      id: 'payroll-q2-2027',
+      date: '2027-07-31',
+      title: 'Form 941 (Q2 2027)',
+      who: Object.freeze(['employer']),
+      detail: 'Quarterly payroll return for April through June 2027, with the deposits for that quarter already due.',
+      miss: 'If you miss it: the repair is the same every quarter - file late with a statement, pay what you can, and expect both the filing and the deposit penalty.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -130,6 +159,7 @@
       title: 'Q3 2027 estimated tax payment',
       who: Object.freeze(['individual', 'soleprop']),
       detail: 'Third installment, due September 15. The payment covers June through August income, so a strong summer does not wait until January.',
+      miss: 'If you miss it: the charge runs from September 15, and a January payment does not rewind it.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -138,6 +168,16 @@
       title: 'Extended S corp and partnership returns',
       who: Object.freeze(['entity']),
       detail: 'Last day for a calendar-year 1120-S or 1065 that filed Form 7004 in March.',
+      miss: 'If you miss it: this is the last date. A calendar-year 1120-S or 1065 gets no second extension.',
+      link: 'https://debitisleft.com/tools/calculators/'
+    }),
+    Object.freeze({
+      id: 'payroll-q3-2027',
+      date: '2027-10-31',
+      title: 'Form 941 (Q3 2027)',
+      who: Object.freeze(['employer']),
+      detail: 'Quarterly payroll return for July through September 2027.',
+      miss: 'If you miss it: file the return even if you cannot pay it - the deposit penalty is computed separately and keeps growing.',
       link: 'https://debitisleft.com/tools/calculators/'
     }),
     Object.freeze({
@@ -146,6 +186,7 @@
       title: 'Extended 2026 individual and C corp returns',
       who: Object.freeze(['individual', 'soleprop', 'entity', 'preparer']),
       detail: 'Final filing date for a 2026 return on extension, and the automatic FBAR extension date.',
+      miss: 'If you miss it: there is no further extension. File what is complete and amend - that is far cheaper than not filing at all.',
       link: 'https://debitisleft.github.io/tools/'
     }),
     Object.freeze({
@@ -154,6 +195,7 @@
       title: 'EA continuing education: 2027 minimum',
       who: Object.freeze(['preparer']),
       detail: 'At least 16 hours in the calendar year, including 2 hours of ethics, per 31 CFR 10.6(e)(2). Hours do not carry between years.',
+      miss: 'If you miss it: hours do not carry over between years, and the three-year cycle still has to clear 72 hours.',
       link: 'https://debitisleft.github.io/ea-ce-tracker/'
     }),
     Object.freeze({
@@ -162,6 +204,7 @@
       title: 'Q4 2027 estimated tax payment',
       who: Object.freeze(['individual', 'soleprop']),
       detail: 'January 15, 2028 is a Saturday and the following Monday is Martin Luther King Jr. Day, so the payment is due Tuesday the 18th.',
+      miss: 'If you miss it: the charge runs from the due date in January, so paying with the April return is already late.',
       link: 'https://debitisleft.com/tools/calculators/'
     })
   ]);
@@ -207,6 +250,7 @@
           shifted: isShifted(e),
           title: e.title,
           detail: e.detail,
+          miss: e.miss,
           link: e.link,
           who: e.who.slice()
         };
@@ -278,7 +322,7 @@
       out.push('DTSTART;VALUE=DATE:' + start);
       out.push('DTEND;VALUE=DATE:' + toISODate(endDate).replace(/-/g, ''));
       out.push('SUMMARY:' + icsEscape(e.title));
-      out.push('DESCRIPTION:' + icsEscape(e.detail + ' More: ' + e.link));
+      out.push('DESCRIPTION:' + icsEscape(e.detail + ' ' + e.miss + ' More: ' + e.link));
       out.push('URL:' + e.link);
       out.push('TRANSP:TRANSPARENT');
       out.push('BEGIN:VALARM');
