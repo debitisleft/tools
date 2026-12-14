@@ -194,6 +194,21 @@
   var feedsEl = document.getElementById('feeds');
   var listEl = document.getElementById('list');
 
+  // Funnel events: a type and the page URL, nothing else. No cookies, no IDs, no
+  // IP stored server-side. A blocked or failed request never blocks the click.
+  function track(type, detail) {
+    try {
+      var body = JSON.stringify({ type: type, href: String(detail || location.href).slice(0, 500) });
+      fetch('https://api.everframelabs.com/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   // One scope per embed keeps the widget honest: the dates listed and the feed it
   // offers are always the same set.
   function embedScope(p) {
@@ -283,12 +298,14 @@
       }
     });
     feedsEl.appendChild(copy);
+    copy.addEventListener('click', function () { track('calendar_link_copied', baseUrl); });
   }
 
   function subscribeLink(href, text, cls, newTab) {
     var a = document.createElement('a');
     a.href = href;
     a.textContent = text;
+    a.addEventListener('click', function () { track('ics_subscribe_clicked', href); });
     if (cls) a.className = cls;
     if (newTab) {
       a.target = '_blank';
@@ -397,6 +414,7 @@
     heights.addEventListener('change', update);
     copyBtn.addEventListener('click', function () {
       var snippet = C.embedSnippet(location.href, options());
+      track('snippet_copied', location.href);
       var done = function () {
         copyBtn.textContent = 'Copied';
         setTimeout(function () { copyBtn.textContent = 'Copy embed code'; }, 1800);
