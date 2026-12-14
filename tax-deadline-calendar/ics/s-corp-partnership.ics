@@ -9,7 +9,7 @@ X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:info-returns-recipient@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:info-returns-paper@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
@@ -50,7 +50,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:entity-returns@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:S corp (1120-S) and partnership (1065) returns
@@ -70,7 +70,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:efile-information-returns@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Electronic filing deadline: 1099 series and W-2
@@ -90,7 +90,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:return-1120@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:C corp return (1120)
@@ -108,7 +108,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fbar@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:FBAR (FinCEN 114)
@@ -127,7 +127,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:extended-entity@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:Extended S corp and partnership returns
@@ -145,15 +145,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:extended-1040@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Extended 2026 individual and C corp returns
 DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
  tomatic FBAR extension date. If you miss it: there is no further extensi
  on. File what is complete and amend - that is far cheaper than not filin
- g at all. More: https://debitisleft.github.io/tools/
-URL:https://debitisleft.github.io/tools/
+ g at all. More: https://tools.everframelabs.com/
+URL:https://tools.everframelabs.com/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P7D

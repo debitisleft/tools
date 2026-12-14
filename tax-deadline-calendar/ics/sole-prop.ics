@@ -9,7 +9,7 @@ X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:est-q4-2026@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Q4 2026 estimated tax payment
@@ -17,8 +17,8 @@ DESCRIPTION:Fourth quarter estimate for tax year 2026. Safe harbor: 90% o
  f this year's tax or 100% of last year's (110% if 2026 AGI was over $150
  \,000). If you miss it: the charge is interest\, not a flat penalty\, an
  d it runs from the installment date. Pay what you can now - the clock st
- ops when the payment lands. More: https://debitisleft.github.io/tools/
-URL:https://debitisleft.github.io/tools/
+ ops when the payment lands. More: https://tools.everframelabs.com/
+URL:https://tools.everframelabs.com/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P7D
@@ -28,7 +28,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:info-returns-recipient@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:1099-NEC\, 1099-MISC and W-2 to recipients
@@ -49,7 +49,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:info-returns-paper@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Paper 1099 series (MISC\, INT\, DIV\, R\, S) with Form 1096
@@ -69,7 +69,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:efile-information-returns@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Electronic filing deadline: 1099 series and W-2
@@ -89,7 +89,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:return-1040@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:2026 individual return (1040) and balance due
@@ -97,8 +97,8 @@ DESCRIPTION:An extension moves the filing date\, not the payment date. Sa
  me day: the last day to fund a 2026 IRA or HSA contribution. If you miss
   it: Form 4868 moves filing six months. 26 USC 6651 adds 5% a month for 
  filing late and 0.5% a month for paying late\, and the balance is still 
- due April 15. More: https://debitisleft.github.io/tools/
-URL:https://debitisleft.github.io/tools/
+ due April 15. More: https://tools.everframelabs.com/
+URL:https://tools.everframelabs.com/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P7D
@@ -108,7 +108,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fbar@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:FBAR (FinCEN 114)
@@ -127,7 +127,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q1-2027@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Q1 2027 estimated tax payment
@@ -146,7 +146,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q2-2027@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:Q2 2027 estimated tax payment
@@ -165,7 +165,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q3-2027@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:Q3 2027 estimated tax payment
@@ -183,15 +183,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:extended-1040@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Extended 2026 individual and C corp returns
 DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
  tomatic FBAR extension date. If you miss it: there is no further extensi
  on. File what is complete and amend - that is far cheaper than not filin
- g at all. More: https://debitisleft.github.io/tools/
-URL:https://debitisleft.github.io/tools/
+ g at all. More: https://tools.everframelabs.com/
+URL:https://tools.everframelabs.com/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P7D
@@ -201,7 +201,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:est-q4-2027@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20280118
 DTEND;VALUE=DATE:20280119
 SUMMARY:Q4 2027 estimated tax payment

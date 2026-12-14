@@ -43,7 +43,7 @@
       who: Object.freeze(['individual', 'soleprop']),
       detail: 'Fourth quarter estimate for tax year 2026. Safe harbor: 90% of this year\'s tax or 100% of last year\'s (110% if 2026 AGI was over $150,000).',
       miss: 'If you miss it: the charge is interest, not a flat penalty, and it runs from the installment date. Pay what you can now - the clock stops when the payment lands.',
-      link: 'https://debitisleft.github.io/tools/'
+      link: 'https://tools.everframelabs.com/'
     }),
     Object.freeze({
       id: 'info-returns-recipient',
@@ -97,7 +97,7 @@
       who: Object.freeze(['individual', 'soleprop', 'preparer']),
       detail: 'An extension moves the filing date, not the payment date. Same day: the last day to fund a 2026 IRA or HSA contribution.',
       miss: 'If you miss it: Form 4868 moves filing six months. 26 USC 6651 adds 5% a month for filing late and 0.5% a month for paying late, and the balance is still due April 15.',
-      link: 'https://debitisleft.github.io/tools/'
+      link: 'https://tools.everframelabs.com/'
     }),
     Object.freeze({
       id: 'return-1120',
@@ -187,7 +187,7 @@
       who: Object.freeze(['individual', 'soleprop', 'entity', 'preparer']),
       detail: 'Final filing date for a 2026 return on extension, and the automatic FBAR extension date.',
       miss: 'If you miss it: there is no further extension. File what is complete and amend - that is far cheaper than not filing at all.',
-      link: 'https://debitisleft.github.io/tools/'
+      link: 'https://tools.everframelabs.com/'
     }),
     Object.freeze({
       id: 'ea-ce-year',

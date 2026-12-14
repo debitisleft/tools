@@ -9,7 +9,7 @@ X-WR-CALDESC:Federal filing\, payment and continuing-education deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:return-1040@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:2026 individual return (1040) and balance due
@@ -17,8 +17,8 @@ DESCRIPTION:An extension moves the filing date\, not the payment date. Sa
  me day: the last day to fund a 2026 IRA or HSA contribution. If you miss
   it: Form 4868 moves filing six months. 26 USC 6651 adds 5% a month for 
  filing late and 0.5% a month for paying late\, and the balance is still 
- due April 15. More: https://debitisleft.github.io/tools/
-URL:https://debitisleft.github.io/tools/
+ due April 15. More: https://tools.everframelabs.com/
+URL:https://tools.everframelabs.com/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P7D
@@ -28,15 +28,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:extended-1040@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Extended 2026 individual and C corp returns
 DESCRIPTION:Final filing date for a 2026 return on extension\, and the au
  tomatic FBAR extension date. If you miss it: there is no further extensi
  on. File what is complete and amend - that is far cheaper than not filin
- g at all. More: https://debitisleft.github.io/tools/
-URL:https://debitisleft.github.io/tools/
+ g at all. More: https://tools.everframelabs.com/
+URL:https://tools.everframelabs.com/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 TRIGGER:-P7D
@@ -46,7 +46,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ea-ce-year@debitisleft.github.io
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T120000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:EA continuing education: 2027 minimum

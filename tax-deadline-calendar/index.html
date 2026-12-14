@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Tax Deadline Calendar: Federal Filing and Payment Dates</title>
 <meta name="description" content="Every 2027 federal tax deadline in one list - estimates, 1099-NEC, W-2, 1120-S, 1065, 1040, FBAR and EA continuing education - with a free calendar file that reminds you a week ahead.">
-<link rel="canonical" href="https://debitisleft.github.io/tools/tax-deadline-calendar/">
+<link rel="canonical" href="https://tools.everframelabs.com/tax-deadline-calendar/">
 <meta name="theme-color" content="#1f4f6b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Debit Is Left">
 <meta property="og:title" content="2027 Tax Deadline Calendar: Federal Filing and Payment Dates">
 <meta property="og:description" content="Every 2027 federal tax deadline, filtered to who you are, with a calendar file that reminds you a week ahead.">
-<meta property="og:url" content="https://debitisleft.github.io/tools/tax-deadline-calendar/">
+<meta property="og:url" content="https://tools.everframelabs.com/tax-deadline-calendar/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="2027 Tax Deadline Calendar: Federal Filing and Payment Dates">
 <meta name="twitter:description" content="Every 2027 federal tax deadline, filtered to who you are, with a calendar file that reminds you a week ahead.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"2027 Tax Deadline Calendar","url":"https://debitisleft.github.io/tools/tax-deadline-calendar/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Federal tax deadlines for 2027, filtered by taxpayer type, with downloadable calendar feeds that remind you a week before each due date.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Debit Is Left"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027 Tax Deadline Calendar","url":"https://tools.everframelabs.com/tax-deadline-calendar/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Federal tax deadlines for 2027, filtered by taxpayer type, with downloadable calendar feeds that remind you a week before each due date.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Debit Is Left"}}
 </script>
 <style>
   :root { --ink:#18242c; --muted:#5a6b76; --line:#dce5ea; --bg:#f5f8fa; --card:#fff; --accent:#1f4f6b; --accent2:#8a4b23; --warn:#8a3b23; }
@@ -92,7 +92,7 @@
 <body>
 <div class="wrap">
   <header class="site-head">
-    <div class="brand"><a href="https://debitisleft.github.io/tools/">Debit Is Left Tools</a></div>
+    <div class="brand"><a href="https://tools.everframelabs.com/">Debit Is Left Tools</a></div>
     <h1>2027 tax deadline calendar</h1>
     <p class="lede">Federal filing and payment dates for 2027, filtered to what actually applies to you &mdash; and for each one, what to file if you have already missed it. Take the calendar file and your phone reminds you a week ahead, which is the only part that has ever prevented a late fee.</p>
   </header>
@@ -123,7 +123,7 @@
     </section>
 
     <div id="list" aria-live="polite"></div>
-    <p class="attr">2027 tax deadline calendar by <a href="https://debitisleft.github.io/tools/tax-deadline-calendar/" target="_blank" rel="noopener">Debit Is Left</a> &middot; free to embed</p>
+    <p class="attr">2027 tax deadline calendar by <a href="https://tools.everframelabs.com/tax-deadline-calendar/" target="_blank" rel="noopener">Debit Is Left</a> &middot; free to embed</p>
 
     <section class="panel embed-gen" id="embed-panel" aria-labelledby="embed-heading">
       <h2 id="embed-heading">Put this calendar on your site</h2>
@@ -167,7 +167,7 @@
     <strong>What this calendar is not.</strong> It is a planning aid, not advice: dates follow the Internal Revenue Code and IRS instructions, and a date that lands on a weekend or federal holiday is moved to the next business day in the file. An extension to file is never an extension to pay. If a deadline is close and the amount is large, talk to a CPA or EA.
   </div>
 
-  <footer class="site-foot">&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision. Working out what you will owe? <a href="https://debitisleft.github.io/tools/tax-bracket-explorer/">The 2027 bracket calculator</a> shows your rate and your actual tax.</footer>
+  <footer class="site-foot">&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision. Working out what you will owe? <a href="https://tools.everframelabs.com/tax-bracket-explorer/">The 2027 bracket calculator</a> shows your rate and your actual tax.</footer>
 </div>
 
 <script src="calendar.js?v=20261213a"></script>
@@ -376,9 +376,9 @@
   function renderNext(events) {
     var next = C.nextDeadline(selected);
     var days = next ? C.daysUntil(next.due) : null;
-    document.getElementById('next-days').textContent = next ? (days === 0 ? 'Today' : days + (days === 1 ? ' day' : ' days')) : '—';
+    document.getElementById('next-days').textContent = next ? (days === 0 ? 'Today' : days + (days === 1 ? ' day' : ' days')) : 'â€”';
     document.getElementById('next-title').textContent = next ? next.title : 'No upcoming deadline in this calendar';
-    document.getElementById('next-when').textContent = next ? fmt(next.due) + ' · ' + next.detail : '';
+    document.getElementById('next-when').textContent = next ? fmt(next.due) + ' Â· ' + next.detail : '';
   }
 
   function render() {
@@ -388,7 +388,7 @@
     renderNext(events);
     renderList(events);
     if (isEmbed) return;
-    document.getElementById('who-hint').textContent = selected.length + ' selected · ' + events.length + ' deadlines shown · stays in this browser';
+    document.getElementById('who-hint').textContent = selected.length + ' selected Â· ' + events.length + ' deadlines shown Â· stays in this browser';
   }
 
   function initEmbedPanel() {
