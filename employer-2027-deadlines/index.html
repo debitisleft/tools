@@ -231,6 +231,7 @@
       <p>Free to embed on a firm, association or HR site with the attribution line in the snippet. The widget shows the first six January 1, 2027 dates in compact form and links the full calendar. Paste this where the calendar should appear:</p>
       <textarea id="embed-code" readonly rows="4"><iframe src="https://tools.everframelabs.com/employer-2027-deadlines/?embed=1" width="100%" height="900" style="border:1px solid #dce5ea;border-radius:12px" title="2027 employer compliance deadlines"></iframe>
 <p>Source: <a href="https://tools.everframelabs.com/employer-2027-deadlines/">Everframe Labs 2027 employer compliance calendar</a></p></textarea>
+      <p class="btnrow"><button type="button" class="btn secondary" id="embed-copy">Copy embed code</button></p>
       <p class="meta" style="margin-top:10px">Want it white-labeled or trimmed to one state? <a href="mailto:hello@everframelabs.com?subject=Employer%202027%20compliance%20calendar%20embed">Email hello@everframelabs.com</a>. Step-by-step install: <a href="https://debitisleft.com/2027-employer-compliance-calendar-embed/">how to embed the calendar or share the .ics</a>.</p>
     </section>
 
@@ -293,6 +294,27 @@
   Array.prototype.forEach.call(document.querySelectorAll(".cal-link"), function (el) {
     el.addEventListener("click", function () { track("employer_calendar_ics"); });
   });
+
+  // Snippet copies: the intent signal for the embed offer (same pattern as
+  // the tax calendar's generator). Actual embeds are counted separately by
+  // the employer_calendar_embedded event below, so a copy with no embed
+  // ever appearing is visible as intent that did not convert.
+  var copyBtn = document.getElementById("embed-copy");
+  var codeEl = document.getElementById("embed-code");
+  if (copyBtn && codeEl) {
+    copyBtn.addEventListener("click", function () {
+      track("employer_calendar_snippet_copied");
+      var done = function () {
+        copyBtn.textContent = "Copied";
+        setTimeout(function () { copyBtn.textContent = "Copy embed code"; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeEl.value).then(done, function () { codeEl.focus(); codeEl.select(); });
+      } else {
+        codeEl.focus(); codeEl.select();
+      }
+    });
+  }
 
   // Embed loads: fire once in embed mode so the ">=3 distinct-site embeds"
   // test half is countable instead of depending on inbound email. The href
