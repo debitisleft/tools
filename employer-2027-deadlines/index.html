@@ -51,10 +51,15 @@
   .attr a { color:var(--accent); }
   html.embed body { background:#fff; }
   html.embed .wrap { max-width:none; padding:14px 16px 18px; }
-  html.embed .site-head, html.embed .embed, html.embed .note, html.embed .site-foot { display:none; }
+  html.embed .site-head, html.embed .embed, html.embed .note, html.embed .site-foot, html.embed #get { display:none; }
   html.embed .attr { display:block; }
   html.embed .panel { border:0; background:transparent; padding:0; margin:0 0 14px; }
   html.embed .deadline { padding:10px 12px; margin-bottom:8px; }
+  html.embed .deadline .who, html.embed .deadline .detail { display:none; }
+  html.embed .deadline h4 { font-size:15px; margin:1px 0 2px; }
+  html.embed .deadline a { font-size:13px; }
+  .embed-more { font-size:14px; margin:10px 0 0; }
+  .embed-more a { color:var(--accent); font-weight:700; }
   footer { margin-top:28px; color:var(--muted); font-size:14px; }
   footer a { color:var(--accent); }
 </style>
@@ -217,8 +222,8 @@
 
     <section class="embed panel" id="embed">
       <h2>Put this calendar on your site</h2>
-      <p>Free to embed on a firm, association or HR site with the attribution line in the snippet. Paste this where the calendar should appear:</p>
-      <textarea id="embed-code" readonly rows="4"><iframe src="https://tools.everframelabs.com/employer-2027-deadlines/?embed=1" width="100%" height="760" style="border:1px solid #dce5ea;border-radius:12px" title="2027 employer compliance deadlines"></iframe>
+      <p>Free to embed on a firm, association or HR site with the attribution line in the snippet. The widget shows the first six January 1, 2027 dates in compact form and links the full calendar. Paste this where the calendar should appear:</p>
+      <textarea id="embed-code" readonly rows="4"><iframe src="https://tools.everframelabs.com/employer-2027-deadlines/?embed=1" width="100%" height="900" style="border:1px solid #dce5ea;border-radius:12px" title="2027 employer compliance deadlines"></iframe>
 <p>Source: <a href="https://tools.everframelabs.com/employer-2027-deadlines/">Everframe Labs 2027 employer compliance calendar</a></p></textarea>
       <p class="meta" style="margin-top:10px">Want it white-labeled or trimmed to one state? <a href="mailto:hello@everframelabs.com?subject=Employer%202027%20compliance%20calendar%20embed">Email hello@everframelabs.com</a>.</p>
     </section>
@@ -240,11 +245,28 @@
 (function () {
   "use strict";
 
-  // ?embed=1 renders the list as a widget for another site: no header, footer,
-  // embed panel or note; the attribution line is shown.
+  // ?embed=1 renders a compact widget for another site: no header, footer,
+  // download panel, embed panel or note; the first six dates only (compact
+  // one-line cards), a link to the full calendar, and the attribution line.
+  // Trimming matters: the full 16-date list is ~3,300px tall, far beyond an
+  // iframe snippet height, so the attribution/link would never be seen.
   try {
     if (new URLSearchParams(location.search).has("embed")) {
       document.documentElement.classList.add("embed");
+      var items = Array.prototype.slice.call(document.querySelectorAll(".deadline"));
+      items.forEach(function (el, i) { if (i >= 6) el.style.display = "none"; });
+      Array.prototype.forEach.call(document.querySelectorAll("main h3"), function (h) {
+        var n = h.nextElementSibling, any = false;
+        while (n && n.tagName !== "H3") { if (n.classList.contains("deadline") && n.style.display !== "none") { any = true; break; } n = n.nextElementSibling; }
+        if (!any) h.style.display = "none";
+      });
+      var attr = document.querySelector(".attr");
+      if (attr) {
+        var more = document.createElement("p");
+        more.className = "embed-more";
+        more.innerHTML = '<a href="https://tools.everframelabs.com/employer-2027-deadlines/">See all 16 dates + download the .ics calendar &rarr;</a>';
+        attr.parentNode.insertBefore(more, attr);
+      }
     }
   } catch (e) {}
 
