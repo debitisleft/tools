@@ -149,6 +149,7 @@
   var E = window.Employer2027Check;
   var $ = function (id) { return document.getElementById(id); };
   var interacted = false;
+  var trackedOnce = false;
 
   // Funnel events: type + page URL only. No cookies, IDs or typed data.
   function track(type) {
@@ -218,7 +219,7 @@
     } else {
       wrap.style.display = 'none';
     }
-    if (interacted) track('employer_quickcheck_run');
+    if (interacted && !trackedOnce) { trackedOnce = true; track('employer_quickcheck_run'); }
   }
 
   ['state', 'employees', 'sf', 'pub', 'hhs', 'ai'].forEach(function (id) {
