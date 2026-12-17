@@ -133,6 +133,7 @@
         <div class="stat"><div class="k">Data-sales test &middot; (A)(3)</div><div class="v" id="st-share">&mdash;</div><div class="n" id="st-share-n">&mdash;</div></div>
       </div>
       <div class="callout" id="callout"></div>
+      <p style="margin:14px 0 0" id="copyRow" hidden><button class="btn" id="copyResult" type="button">Copy result to share with counsel</button> <span id="copyNote" style="font-size:13px;color:var(--muted)">Verdict and tests met &mdash; your entered revenue/volume figures are not included.</span></p>
     </div>
   </section>
 
@@ -266,9 +267,13 @@
     if (r.error) {
       err.textContent = ERRORS[r.error] || 'Check the entries and try again.';
       err.hidden = false;
+      $('copyRow').hidden = true;
+      lastResult = null;
       return;
     }
     err.hidden = true;
+    $('copyRow').hidden = false;
+    $('copyResult').textContent = 'Copy result to share with counsel';
 
     var big = 'More answers needed';
     if (r.outcome === 'covered') big = 'Covered on these answers';
@@ -318,8 +323,54 @@
     var c = $('callout');
     c.innerHTML = '';
     c.appendChild(p);
+    lastResult = { r: r, big: big, text: p.textContent };
 
     if (trackIt) track('ldpa_checked', '|out=' + r.outcome + '|trig=' + r.triggers.length);
+  }
+
+  var lastResult = null;
+
+  function keyWord(met) { return met === true ? 'Met' : (met === false ? 'Not met' : 'unknown'); }
+
+  function resultText() {
+    var r = lastResult.r;
+    var lines = [
+      'Louisiana Data Privacy Act 2027 applicability screen (Act No. 502, effective January 1, 2027)',
+      'Result: ' + lastResult.big,
+      'Revenue test (A)(1), over $25M companywide: ' + keyWord(r.thresholds.revenue.met),
+      'Volume test (A)(2), 75,000+ consumers/households/devices: ' + keyWord(r.thresholds.volume.met),
+      'Data-sales test (A)(3), 50%+ of revenue from selling personal information: ' + keyWord(r.thresholds.sales.met)
+    ];
+    if (r.daysRemaining !== null && r.daysRemaining >= 0) lines.push('Days to January 1, 2027: ' + r.daysRemaining);
+    lines.push(lastResult.text);
+    lines.push('Screen (re-run with your own figures; not legal advice): https://tools.everframelabs.com/louisiana-data-privacy-2027/');
+    return lines.join('\n');
+  }
+
+  $('copyResult').addEventListener('click', function () {
+    if (!lastResult) return;
+    var text = resultText();
+    function done() {
+      $('copyResult').textContent = 'Copied \u2014 paste it anywhere';
+      track('ldpa_result_copied', '|out=' + lastResult.r.outcome + '|trig=' + lastResult.r.triggers.length);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
   }
 
   $('go').addEventListener('click', function () { render(true); });
