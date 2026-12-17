@@ -72,7 +72,7 @@
   <header class="site-head">
     <div class="brand"><a href="https://tools.everframelabs.com/">Debit Is Left &mdash; Free Tools</a></div>
     <h1>2027 Employer Compliance Quick Check</h1>
-    <p class="lede">Nine employment-law rules start January 1, 2027 &mdash; and each one reaches a different state, size and set of facts. Enter your facts below and this page lists the dates whose stated thresholds match, with the threshold and the checker that decides your exact date.</p>
+    <p class="lede">Nine employment-law rules start January 1, 2027 &mdash; and each one reaches a different state, size and set of facts. Enter your facts below and this page lists the dates whose stated thresholds match, with the threshold and the checker that decides your exact date. You can also download the matching dates to your calendar.</p>
   </header>
 
   <section class="panel" aria-labelledby="facts-h">
@@ -122,6 +122,10 @@
     <h2 id="results-h">Your 2027 dates</h2>
     <p id="summary" class="summary" aria-live="polite"></p>
     <div id="results"></div>
+    <div id="ics-wrap" style="display:none;margin:14px 0 2px">
+      <button type="button" class="btn" id="ics-btn">Add these dates to your calendar (.ics)</button>
+      <p class="meta" style="margin:8px 0 0">A one-time file of the dates listed above, with a 7-day reminder. It does not subscribe you to updates &mdash; the full calendar below does that.</p>
+    </div>
     <details id="skipped-wrap" style="display:none">
       <summary>Other rules this check considered and did not flag</summary>
       <ul id="skipped"></ul>
@@ -150,6 +154,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var interacted = false;
   var trackedOnce = false;
+  var lastResult = null;
 
   // Funnel events: type + page URL only. No cookies, IDs or typed data.
   function track(type) {
@@ -206,8 +211,10 @@
       hhsFunding: $('hhs').checked,
       aiDecisions: $('ai').checked
     });
-    var summary = $('summary'), results = $('results'), skipped = $('skipped'), wrap = $('skipped-wrap');
+    var summary = $('summary'), results = $('results'), skipped = $('skipped'), wrap = $('skipped-wrap'), icsWrap = $('ics-wrap');
     clear(results); clear(skipped);
+    lastResult = null;
+    icsWrap.style.display = 'none';
 
     if (r.error === 'employees') {
       summary.textContent = 'Enter your employee count as a whole number to run the check.';
@@ -219,8 +226,10 @@
       wrap.style.display = 'none';
       return;
     }
+    lastResult = r;
 
     var count = r.applicable.length;
+    icsWrap.style.display = count ? '' : 'none';
     summary.textContent = count === 0
       ? 'None of the dates in this 2027 list are triggered by those answers.'
       : (count === 1 ? '1 date may apply:' : count + ' dates may apply:');
@@ -254,6 +263,33 @@
   ['state', 'employees', 'sf', 'pub', 'hhs', 'ai'].forEach(function (id) {
     $(id).addEventListener('input', function () { interacted = true; render(); });
     $(id).addEventListener('change', function () { interacted = true; render(); });
+  });
+
+  $('ics-btn').addEventListener('click', function () {
+    if (!lastResult || !lastResult.applicable.length) return;
+    var ics = E.buildIcs(lastResult, { dtstamp: new Date() });
+    var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'employer-2027-compliance-dates.ics';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    try {
+      var body = JSON.stringify({
+        type: 'employer_quickcheck_ics',
+        href: (location.href + '|rules=' + lastResult.applicable.length + '|events=' + E.icsEventCount(lastResult)).slice(0, 500)
+      });
+      fetch('https://api.everframelabs.com/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) {}
   });
 
   render();

@@ -91,7 +91,7 @@
     return STATE_NAMES[code] || 'your state';
   }
 
-  function item(key, dateISO, dateLabel, title, detail) {
+  function item(key, dateISO, dateLabel, title, detail, dates) {
     return {
       key: key,
       dateISO: dateISO,
@@ -99,7 +99,8 @@
       title: title,
       detail: detail,
       link: LINKS[key],
-      linkText: LINK_TEXT[key]
+      linkText: LINK_TEXT[key],
+      dates: dates || null
     };
   }
 
@@ -251,7 +252,8 @@
       applicable.push(item(
         'ada-titleii', '2027-04-26', 'Apr. 26, 2027 or Apr. 26, 2028',
         'ADA Title II web accessibility deadline for public entities',
-        'State and local government entities with a 2020 Census population of 50,000 or more: April 26, 2027. Under 50,000 and special district governments: April 26, 2028. Web content and mobile apps must meet WCAG 2.1 Level AA. Use the finder for your population tier.'
+        'State and local government entities with a 2020 Census population of 50,000 or more: April 26, 2027. Under 50,000 and special district governments: April 26, 2028. Web content and mobile apps must meet WCAG 2.1 Level AA. Use the finder for your population tier.',
+        ['2027-04-26', '2028-04-26']
       ));
     } else {
       skipped.push({ key: 'ada-titleii', title: 'ADA Title II web accessibility', reason: 'Public entities only; you did not mark yourself as one.' });
@@ -290,11 +292,101 @@
     };
   }
 
+  function icsEscape(value) {
+    return String(value == null ? '' : value)
+      .replace(/\\/g, '\\\\')
+      .replace(/\r\n|\r|\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+
+  function foldIcsLine(line) {
+    if (typeof TextEncoder === 'undefined') return line;
+    var encoder = new TextEncoder();
+    if (encoder.encode(line).length <= 75) return line;
+    var out = [];
+    var current = '';
+    var bytes = 0;
+    for (var i = 0; i < line.length; i++) {
+      var codePoint = line.codePointAt(i);
+      var ch = String.fromCodePoint(codePoint);
+      if (codePoint > 0xFFFF) i++;
+      var size = encoder.encode(ch).length;
+      if (bytes + size > 75) {
+        out.push(current);
+        current = ' ';
+        bytes = 1;
+      }
+      current += ch;
+      bytes += size;
+    }
+    out.push(current);
+    return out.join('\r\n');
+  }
+
+  function icsDay(iso) {
+    return String(iso).replace(/-/g, '');
+  }
+
+  function icsStamp(value) {
+    var date = value instanceof Date ? value : new Date(value || Date.now());
+    function two(n) { return n < 10 ? '0' + n : String(n); }
+    return date.getUTCFullYear() + two(date.getUTCMonth() + 1) + two(date.getUTCDate()) +
+      'T' + two(date.getUTCHours()) + two(date.getUTCMinutes()) + two(date.getUTCSeconds()) + 'Z';
+  }
+
+  function icsEventCount(result) {
+    if (!result || !result.applicable) return 0;
+    return result.applicable.reduce(function (total, it) {
+      return total + (it.dates && it.dates.length ? it.dates.length : 1);
+    }, 0);
+  }
+
+  // A one-time calendar file for the dates this check flagged. It is not a
+  // subscription; the full 16-date calendar remains the ongoing feed.
+  function buildIcs(result, options) {
+    options = options || {};
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Everframe Labs//2027 Employer Compliance Quick Check//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:2027 Employer Compliance Dates'
+    ];
+    var stamp = icsStamp(options.dtstamp);
+    var items = result && result.applicable ? result.applicable : [];
+    items.forEach(function (it) {
+      var dates = it.dates && it.dates.length ? it.dates : [it.dateISO];
+      dates.forEach(function (iso) {
+        var summary = it.title + (dates.length > 1 ? ' (' + iso.slice(0, 4) + ' date)' : '');
+        lines.push('BEGIN:VEVENT');
+        lines.push('UID:' + it.key + '-' + iso + '@tools.everframelabs.com');
+        lines.push('DTSTAMP:' + stamp);
+        lines.push('DTSTART;VALUE=DATE:' + icsDay(iso));
+        lines.push('SUMMARY:' + icsEscape(summary));
+        lines.push('DESCRIPTION:' + icsEscape(it.detail + '\nSource/checker: ' + it.link));
+        lines.push('URL:' + it.link);
+        lines.push('TRANSP:TRANSPARENT');
+        lines.push('BEGIN:VALARM');
+        lines.push('ACTION:DISPLAY');
+        lines.push('DESCRIPTION:' + icsEscape('7 days: ' + it.title));
+        lines.push('TRIGGER:-P7D');
+        lines.push('END:VALARM');
+        lines.push('END:VEVENT');
+      });
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+  }
+
   var api = {
     MIN_WAGE: MIN_WAGE,
     STATE_NAMES: STATE_NAMES,
     LINKS: LINKS,
-    evaluate: evaluate
+    evaluate: evaluate,
+    buildIcs: buildIcs,
+    icsEventCount: icsEventCount
   };
   root.Employer2027Check = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
