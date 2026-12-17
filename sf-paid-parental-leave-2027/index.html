@@ -300,6 +300,7 @@
   ['employees', 'tenure', 'sfhours', 'sfshare', 'leavestart', 'pfl'].forEach(function (id) {
     $(id).addEventListener('change', function () { render(false); });
   });
+  try { var qn = new URLSearchParams(location.search).get('n'); if (qn !== null && /^\d+$/.test(qn)) { var qf = document.getElementById('employees'); if (qf) qf.value = qn; } } catch (e) {} // quickcheck handoff prefill
   render(false);
 })();
 </script>

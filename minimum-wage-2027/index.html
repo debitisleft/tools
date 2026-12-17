@@ -225,6 +225,7 @@
   ['workers', 'hours', 'weeks'].forEach(function (id) {
     $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') render(true); });
   });
+  try { var qst = new URLSearchParams(location.search).get('st'); if (qst) { var qsel = $('state'); for (var qi = 0; qi < qsel.options.length; qi++) { if (qsel.options[qi].value === qst.toUpperCase()) { qsel.value = qst.toUpperCase(); break; } } } } catch (e) {} // quickcheck handoff prefill
   render(false);
 })();
 </script>

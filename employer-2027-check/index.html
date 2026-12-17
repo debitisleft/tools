@@ -165,6 +165,34 @@
     } catch (e) {}
   }
 
+  // Handoff to a detailed checker: carry the entered headcount (and the
+  // state for the wage calculator) so the user does not re-type it, and
+  // count the click so quick-check -> checker conversion is readable.
+  var PREFILL_N = { 'ct-sick': 1, 'il-jury': 1, 'il-license': 1, 'tn-everify': 1, 'wa-fair': 1, 'wa-pfml': 1, 'sf-pplo': 1, 'hhs-504': 1 };
+  function checkerHref(it, r) {
+    var href = it.link + '?src=quickcheck';
+    if (PREFILL_N[it.key]) href += '&n=' + r.employees;
+    if (it.key === 'min-wage') {
+      for (var i = 0; i < E.MIN_WAGE.length; i++) {
+        if (E.MIN_WAGE[i].code === r.state) { href += '&st=' + r.state; break; }
+      }
+    }
+    return href;
+  }
+
+  function trackClick(key) {
+    try {
+      var body = JSON.stringify({ type: 'employer_quickcheck_click', href: (location.href + '|to=' + key).slice(0, 500) });
+      fetch('https://api.everframelabs.com/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
   function render() {
@@ -203,7 +231,8 @@
       var d = document.createElement('div'); d.className = 'd'; d.textContent = it.dateLabel;
       var h = document.createElement('h3'); h.textContent = it.title;
       var p = document.createElement('p'); p.className = 'detail'; p.textContent = it.detail;
-      var a = document.createElement('a'); a.href = it.link; a.textContent = it.linkText + ' \u2192';
+      var a = document.createElement('a'); a.href = checkerHref(it, r); a.textContent = it.linkText + ' \u2192';
+      a.addEventListener('click', function () { trackClick(it.key); });
       card.appendChild(d); card.appendChild(h); card.appendChild(p); card.appendChild(a);
       results.appendChild(card);
     });

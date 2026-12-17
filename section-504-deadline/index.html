@@ -215,6 +215,7 @@
 
   $('go').addEventListener('click', function () { render(true); });
   empInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') render(true); });
+  try { var qn = new URLSearchParams(location.search).get('n'); if (qn !== null && /^\d+$/.test(qn)) { var qf = document.getElementById('emp'); if (qf) qf.value = qn; } } catch (e) {} // quickcheck handoff prefill
   render(false);
 })();
 </script>
