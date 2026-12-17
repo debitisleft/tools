@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Employer Compliance Quick Check: Which Rules Reach You?</title>
+<meta name="description" content="Enter your state, headcount and a few facts to see which January 1, 2027 employment-law deadlines may apply, the exact threshold behind each, and the checker that decides your date.">
+<link rel="canonical" href="https://tools.everframelabs.com/employer-2027-check/">
+<meta name="theme-color" content="#1f4f6b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Debit Is Left">
+<meta property="og:title" content="2027 Employer Compliance Quick Check: Which Rules Reach You?">
+<meta property="og:description" content="Enter one state, a headcount and a few facts to see which 2027 employer rule dates may apply and the threshold behind each.">
+<meta property="og:url" content="https://tools.everframelabs.com/employer-2027-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 Employer Compliance Quick Check">
+<meta name="twitter:description" content="Nine rules start January 1, 2027 and each reaches a different size and state. Check which dates may apply to you.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027 Employer Compliance Quick Check","url":"https://tools.everframelabs.com/employer-2027-check/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"A triage that matches an employer's state, headcount and a few facts against the stated thresholds of the 2027 employment-law deadlines and links the detailed checker for each rule.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Debit Is Left"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which 2027 employment-law changes apply to my company?","acceptedAnswer":{"@type":"Answer","text":"It depends on your state, headcount and what your company does. The changes that start January 1, 2027 are: statewide minimum-wage increases in 16 states; Connecticut paid sick leave at 1 or more employees; Illinois jury-duty pay at 26+ employees and its driver's-license posting rule at 15+; Tennessee E-Verify at 1 or more paid employees; Colorado automated decision-making duties; Washington Fair Chance hiring and Paid Leave job protection; and San Francisco's 90-day paid-parental-leave tenure at 100+ employees. Alaska's minimum-wage increase takes effect July 1, 2027. Two spring accessibility deadlines may also apply to public entities (ADA Title II) and HHS funding recipients (Section 504). This quick check matches the stated thresholds to your answers; each rule's checker decides the details."}},
+{"@type":"Question","name":"What employee count do the 2027 employer rules use?","acceptedAnswer":{"@type":"Answer","text":"Each rule counts differently: some use employees in the state, some use total employees anywhere, and some use full-time equivalents. This check uses the number you enter against each rule's stated threshold. If you have employees in more than one state, run the check for each state and use the detailed checker for the state-specific count."}},
+{"@type":"Question","name":"Is this quick check legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is a reading aid: a triage that lists the dates whose stated thresholds match the facts you enter. It does not decide exemptions, counting methods, or the legal outcome. Dates were read December 16, 2026 from the sources linked on each checker; rules can change or be challenged in court, and the HHS Section 504 dates in particular are under challenge."}}]}
+</script>
+<style>
+  :root { --ink:#18242c; --muted:#5a6b76; --line:#dce5ea; --bg:#f5f8fa; --card:#fff; --accent:#1f4f6b; --accent2:#8a4b23; --warn:#8a3b23; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+  .brand { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .brand a { color:inherit; text-decoration:none; }
+  h1 { font-size:clamp(28px,4.6vw,42px); line-height:1.1; letter-spacing:-.02em; margin:8px 0 10px; }
+  .lede { font-size:18px; color:var(--muted); max-width:66ch; margin:0 0 22px; }
+  h2 { font-size:20px; margin:0 0 10px; }
+  h3 { font-size:16px; margin:2px 0 4px; }
+  p { margin:0 0 12px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; }
+  .fields { display:flex; flex-wrap:wrap; gap:14px 20px; align-items:flex-end; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field label { font-size:13px; color:var(--muted); font-weight:600; }
+  .field select, .field input[type=number] { font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); min-width:230px; }
+  .field select:focus-visible, .field input:focus-visible, .check input:focus-visible { outline:3px solid #8ab4c8; outline-offset:2px; }
+  .field .hint { font-size:12px; color:var(--muted); max-width:280px; }
+  .checks { display:grid; gap:8px; margin-top:16px; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:15px; }
+  .check input { width:18px; height:18px; margin:3px 0 0; accent-color:var(--accent); flex:none; }
+  .summary { font-size:17px; font-weight:700; margin:0 0 12px; }
+  .result { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .result .d { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .result .detail { font-size:14px; margin:0 0 6px; }
+  .result a { color:var(--accent); font-weight:700; font-size:14px; }
+  .none { color:var(--muted); margin:0; }
+  details { margin-top:16px; }
+  summary { cursor:pointer; color:var(--accent); font-weight:700; font-size:14px; }
+  details ul { margin:10px 0 0; padding-left:20px; color:var(--muted); font-size:14px; }
+  details li { margin-bottom:6px; }
+  details strong { color:var(--ink); }
+  .note { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; color:var(--muted); font-size:14px; }
+  .note strong { color:var(--ink); }
+  .note ul { margin:8px 0 0; padding-left:20px; }
+  .meta { color:var(--muted); font-size:14px; }
+  .btn { display:inline-block; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; border-radius:10px; padding:10px 14px; font-size:14px; border:1px solid var(--accent); cursor:pointer; font-family:inherit; }
+  .btn.secondary { background:#fff; color:var(--ink); border-color:var(--line); }
+  footer { margin-top:28px; color:var(--muted); font-size:14px; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <div class="brand"><a href="https://tools.everframelabs.com/">Debit Is Left &mdash; Free Tools</a></div>
+    <h1>2027 Employer Compliance Quick Check</h1>
+    <p class="lede">Nine employment-law rules start January 1, 2027 &mdash; and each one reaches a different state, size and set of facts. Enter your facts below and this page lists the dates whose stated thresholds match, with the threshold and the checker that decides your exact date.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="facts-h">
+    <h2 id="facts-h">Your facts</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="state">State where employees work</label>
+        <select id="state">
+          <option value="AK">Alaska (July 1 minimum wage)</option>
+          <option value="AZ">Arizona</option>
+          <option value="CA">California</option>
+          <option value="CO">Colorado</option>
+          <option value="CT" selected>Connecticut</option>
+          <option value="IL">Illinois</option>
+          <option value="ME">Maine</option>
+          <option value="MI">Michigan</option>
+          <option value="MN">Minnesota</option>
+          <option value="MT">Montana</option>
+          <option value="NE">Nebraska</option>
+          <option value="NJ">New Jersey</option>
+          <option value="OH">Ohio</option>
+          <option value="RI">Rhode Island</option>
+          <option value="SD">South Dakota</option>
+          <option value="TN">Tennessee</option>
+          <option value="VT">Vermont</option>
+          <option value="VA">Virginia</option>
+          <option value="WA">Washington</option>
+          <option value="OTHER">Another state / multiple states</option>
+        </select>
+        <span class="hint">Pick one state at a time; if you have staff in several, run it for each.</span>
+      </div>
+      <div class="field">
+        <label for="employees">Employees in that state</label>
+        <input id="employees" type="number" min="0" step="1" value="10" inputmode="numeric">
+        <span class="hint">Each rule counts in its own way; this check uses the number you enter. The threshold is stated with each result.</span>
+      </div>
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="sf"><span>I have employees working in San Francisco</span></label>
+      <label class="check"><input type="checkbox" id="pub"><span>We are a public entity (state or local government, school district)</span></label>
+      <label class="check"><input type="checkbox" id="hhs"><span>We receive HHS funding</span></label>
+      <label class="check"><input type="checkbox" id="ai"><span>We develop or deploy automated decision tools for consequential decisions (Colorado ADMT)</span></label>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="results-h">
+    <h2 id="results-h">Your 2027 dates</h2>
+    <p id="summary" class="summary" aria-live="polite"></p>
+    <div id="results"></div>
+    <details id="skipped-wrap" style="display:none">
+      <summary>Other rules this check considered and did not flag</summary>
+      <ul id="skipped"></ul>
+    </details>
+    <p class="meta" style="margin-top:16px">Full list of dates: <a href="https://tools.everframelabs.com/employer-2027-deadlines/">the 2027 Employer Compliance Calendar</a> &middot; Full explanations: <a href="https://debitisleft.com/2027-employment-law-changes/">2027 Employment Law Changes: Nine Rules That Start January 1</a></p>
+  </section>
+
+  <section class="note" aria-labelledby="notes-h">
+    <h2 id="notes-h">What this check does and does not decide</h2>
+    <ul>
+      <li><strong>It is a triage, not legal advice.</strong> It compares the facts you type with the thresholds stated in the 2027 employer compliance calendar and links the detailed checker for each date. Each rule counts employees differently (state payroll, total anywhere, full-time equivalents) and has its own exemptions &mdash; the checker and its source lines spell those out.</li>
+      <li><strong>Dates were read December 16, 2026.</strong> Sources are linked on every checker (820 ILCS 75/17; 705 ILCS 305/4.1(g) and 310/10.1; Tennessee PC 622 and PC 772; Colorado SB26-189; Washington EHB 1747 / RCW 49.94 and RCW 49.45.060; San Francisco Ordinance 162-26; the DOJ ADA Title II web rule; the HHS Section 504 interim final rule; state minimum-wage schedules). Rules can change or be challenged in court &mdash; the Section 504 dates in particular are under challenge.</li>
+      <li><strong>What is not in this list.</strong> General federal and state rules that were already in effect before 2027, local ordinances other than the San Francisco parental-leave tenure step, and industry-specific standards are not part of the calendar or this check.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>More free tools: the <a href="https://tools.everframelabs.com/employer-2027-deadlines/">2027 employer compliance calendar</a> (16 dates, one .ics), <a href="https://tools.everframelabs.com/minimum-wage-2027/">2027 minimum wage calculator</a>, <a href="https://tools.everframelabs.com/connecticut-sick-leave-2027/">Connecticut paid sick leave checker</a>, <a href="https://tools.everframelabs.com/">all the free tools</a>.</p>
+  </footer>
+</div>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+  var E = window.Employer2027Check;
+  var $ = function (id) { return document.getElementById(id); };
+  var interacted = false;
+
+  // Funnel events: type + page URL only. No cookies, IDs or typed data.
+  function track(type) {
+    try {
+      var body = JSON.stringify({ type: type, href: location.href.slice(0, 500) });
+      fetch('https://api.everframelabs.com/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function render() {
+    var raw = $('employees').value.trim();
+    var n = raw === '' ? NaN : Number(raw);
+    var r = E.evaluate({
+      state: $('state').value,
+      employees: n,
+      sf: $('sf').checked,
+      publicEntity: $('pub').checked,
+      hhsFunding: $('hhs').checked,
+      aiDecisions: $('ai').checked
+    });
+    var summary = $('summary'), results = $('results'), skipped = $('skipped'), wrap = $('skipped-wrap');
+    clear(results); clear(skipped);
+
+    if (r.error === 'employees') {
+      summary.textContent = 'Enter your employee count as a whole number to run the check.';
+      wrap.style.display = 'none';
+      return;
+    }
+    if (r.error === 'state') {
+      summary.textContent = 'Choose a state to run the check.';
+      wrap.style.display = 'none';
+      return;
+    }
+
+    var count = r.applicable.length;
+    summary.textContent = count === 0
+      ? 'None of the dates in this 2027 list are triggered by those answers.'
+      : (count === 1 ? '1 date may apply:' : count + ' dates may apply:');
+
+    r.applicable.forEach(function (it) {
+      var card = document.createElement('article');
+      card.className = 'result';
+      var d = document.createElement('div'); d.className = 'd'; d.textContent = it.dateLabel;
+      var h = document.createElement('h3'); h.textContent = it.title;
+      var p = document.createElement('p'); p.className = 'detail'; p.textContent = it.detail;
+      var a = document.createElement('a'); a.href = it.link; a.textContent = it.linkText + ' \u2192';
+      card.appendChild(d); card.appendChild(h); card.appendChild(p); card.appendChild(a);
+      results.appendChild(card);
+    });
+
+    if (r.skipped.length) {
+      wrap.style.display = '';
+      r.skipped.forEach(function (it) {
+        var li = document.createElement('li');
+        var strong = document.createElement('strong'); strong.textContent = it.title + ': ';
+        li.appendChild(strong); li.appendChild(document.createTextNode(it.reason));
+        skipped.appendChild(li);
+      });
+    } else {
+      wrap.style.display = 'none';
+    }
+    if (interacted) track('employer_quickcheck_run');
+  }
+
+  ['state', 'employees', 'sf', 'pub', 'hhs', 'ai'].forEach(function (id) {
+    $(id).addEventListener('input', function () { interacted = true; render(); });
+    $(id).addEventListener('change', function () { interacted = true; render(); });
+  });
+
+  render();
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
+</body>
+</html>
