@@ -387,8 +387,8 @@
   // produce a 40,000px frame, and the src is attribute-escaped.
   function embedSnippet(baseUrl, options) {
     var opts = options || {};
-    var height = Math.round(Number(opts.height) || 760);
-    if (!isFinite(height)) height = 760;
+    var height = Math.round(Number(opts.height) || 1060);
+    if (!isFinite(height)) height = 1060;
     height = Math.max(360, Math.min(2200, height));
     var src = embedUrl(baseUrl, opts).replace(/&/g, '&amp;');
     var title = String(opts.title || '2027 federal tax deadlines')

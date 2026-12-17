@@ -82,8 +82,12 @@
   html.embed .next .count { font-size:30px; }
   html.embed .next .what { font-size:15px; }
   html.embed ul.deadlines li { padding:10px 12px; margin-bottom:8px; }
-  html.embed .detail { font-size:13px; }
-  html.embed .miss { font-size:12.5px; }
+  html.embed .detail { display:none; }
+  html.embed .miss { display:none; }
+  html.embed .month { margin-top:14px; }
+  .embed-more { display:none; font-size:14px; margin:10px 0 0; }
+  .embed-more a { color:var(--accent); font-weight:700; }
+  html.embed .embed-more { display:block; }
   html.embed .feed { padding:10px 12px; width:100%; }
   html.embed .hint { display:none; }
   html.embed .attr { display:block; }
@@ -123,6 +127,7 @@
     </section>
 
     <div id="list" aria-live="polite"></div>
+    <p class="embed-more"><a id="embed-more-link" href="https://tools.everframelabs.com/tax-deadline-calendar/" target="_blank" rel="noopener">See the full 2027 calendar + feeds &rarr;</a></p>
     <p class="attr">2027 tax deadline calendar by <a href="https://tools.everframelabs.com/tax-deadline-calendar/" target="_blank" rel="noopener">Debit Is Left</a> &middot; free to embed</p>
 
     <section class="panel embed-gen" id="embed-panel" aria-labelledby="embed-heading">
@@ -138,16 +143,16 @@
           <option value="preparer">Tax preparer</option>
         </select></label>
         <label>Height <select id="embed-height">
-          <option value="520">520 px</option>
-          <option value="760" selected>760 px</option>
-          <option value="1000">1000 px</option>
+          <option value="760">760 px</option>
+          <option value="1060" selected>1060 px</option>
           <option value="1400">1400 px</option>
+          <option value="1800">1800 px</option>
         </select></label>
         <button type="button" class="btn secondary" id="embed-copy">Copy embed code</button>
       </div>
       <textarea id="embed-code" readonly aria-label="Embed code" spellcheck="false"></textarea>
       <iframe id="embed-preview" class="preview" title="Embed preview" loading="lazy"></iframe>
-      <p class="hint">This is the live widget, not a mock-up. Give it 760 px to show every date without scrolling.</p>
+      <p class="hint">This is the live widget, not a mock-up. Embedded, it shows the next six deadlines in compact form with the credit line visible; the full list, the miss-it lines and the feeds are one click away on the calendar page.</p>
       <p class="hint">Want it in your firm's colors with your own logo instead of the credit line? <a href="https://debitisleft.com/say-hello/">Ask about a white-label copy</a>.</p>
     </section>
   </main>
@@ -170,7 +175,7 @@
   <footer class="site-foot">&copy; 2026 Debit Is Left. Verify current-year dates at irs.gov before relying on them for a filing decision. Working out what you will owe? <a href="https://tools.everframelabs.com/tax-bracket-explorer/">The 2027 bracket calculator</a> shows your rate and your actual tax.</footer>
 </div>
 
-<script src="calendar.js?v=20261213a"></script>
+<script src="calendar.js?v=20261217a"></script>
 <script>
 (function () {
   'use strict';
@@ -326,6 +331,18 @@
   }
 
   function renderList(events) {
+    // Embed mode shows a compact card: the next six upcoming deadlines only,
+    // so the shipped snippet height fits without scrolling and the credit
+    // line (the embed's only backlink) stays above the fold. The full list
+    // lives on the calendar page the see-all link opens.
+    if (isEmbed) {
+      var total = events.length;
+      var today = C.toISODate(new Date());
+      var upcoming = events.filter(function (e) { return e.due >= today; });
+      events = (upcoming.length ? upcoming : events).slice(0, 6);
+      var more = document.getElementById('embed-more-link');
+      if (more) more.textContent = 'See all ' + total + ' deadlines + subscribe \u2192';
+    }
     listEl.innerHTML = '';
     var current = '';
     var ul = null;
