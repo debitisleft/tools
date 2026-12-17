@@ -1,0 +1,329 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Everframe Labs//Employer Compliance Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027 employer compliance deadlines (Everframe Labs)
+X-WR-CALDESC:Employment-law and accessibility deadlines for employers\, w
+ ith a 7-day reminder. Verify against the source before relying on it.
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:co-admt-2027@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Colorado automated decision-making duties begin
+DESCRIPTION:Developers and deployers of consequential automated decision-
+ making technology (SB26-189). Developer documentation and material-chang
+ e notices\; deployer point-of-interaction notice\, a 30-day post-adverse
+ -outcome notice\, and data and human-review rights\; records kept at lea
+ st three years. Attorney General disclosure rules are due by this date\;
+  specified-entity exemptions are not decided here. Checker: https://tool
+ s.everframelabs.com/colorado-admt-deadline/
+URL:https://tools.everframelabs.com/colorado-admt-deadline/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Colorado automated decision-making duties begin
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ct-sick-leave-1-10@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Connecticut paid sick leave reaches employers with 1-10 employees
+DESCRIPTION:Connecticut employers with 1-10 employees. Employers with 11 
+ or more were covered on January 1\, 2026. Accrual is 1 hour per 30 hours
+  worked\, capped at 40 hours a year\, usable after 120 days\; up to 40 u
+ nused hours carry over. Checker: https://tools.everframelabs.com/connect
+ icut-sick-leave-2027/
+URL:https://tools.everframelabs.com/connecticut-sick-leave-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Connecticut paid sick leave reaches employers with 1-10 emplo
+ yees
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:il-drivers-license-posting@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Illinois driver’s-license posting rule takes effect
+DESCRIPTION:Illinois employers with 15+ employees and employment agencies
+ . A specific job posting may not state that an applicant must have a val
+ id driver’s license unless driving is an essential function and a busi
+ ness necessity — and then the posting must briefly explain why (820 IL
+ CS 75/17). Checker: https://tools.everframelabs.com/illinois-drivers-lic
+ ense-2027/
+URL:https://tools.everframelabs.com/illinois-drivers-license-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Illinois driver’s-license posting rule takes effect
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:il-jury-duty-26@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Illinois jury duty pay starts at 26+ employees
+DESCRIPTION:Illinois employers with 26 or more employees. Pay an employee
+ ’s regular rate for time serving on jury duty\; the statute states no 
+ cap on days. Employers with 25 or fewer are exempt from the pay duty\, t
+ hough job-protected leave and anti-retaliation rules still apply. Checke
+ r: https://tools.everframelabs.com/illinois-jury-duty-2027/
+URL:https://tools.everframelabs.com/illinois-jury-duty-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Illinois jury duty pay starts at 26+ employees
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:min-wage-16-states@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Minimum wage rises in 16 states
+DESCRIPTION:Employers with minimum-wage workers in AZ\, CA\, CO\, CT\, ME
+ \, MI\, MN\, MT\, NE\, NJ\, OH\, RI\, SD\, VT\, VA or WA. Washington set
+ s the highest state rate at $17.73\; Michigan has the largest raise\, up
+  $1.27 to $15.00. The federal minimum stays at $7.25. Alaska rises to $1
+ 5.00 separately on July 1\, 2027. Checker: https://tools.everframelabs.c
+ om/minimum-wage-2027/
+URL:https://tools.everframelabs.com/minimum-wage-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Minimum wage rises in 16 states
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sf-pplo-90-days-100@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:San Francisco paid parental leave: 90-day tenure at 100+ employee
+ s
+DESCRIPTION:San Francisco employers with 100 or more employees (anywhere)
+ . Ordinance 162-26 cuts the PPLO tenure line from 180 to 90 days for lea
+ ve periods beginning on or after January 1\, 2027 at 100+ employees\; em
+ ployers with 20-99 follow on January 1\, 2028. Coverage stays at 20+ emp
+ loyees\; the 8 SF hours/week\, 40% SF share and California PFL tests are
+  unchanged. Checker: https://tools.everframelabs.com/sf-paid-parental-le
+ ave-2027/
+URL:https://tools.everframelabs.com/sf-paid-parental-leave-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:San Francisco paid parental leave: 90-day tenure at 100+ empl
+ oyees
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tn-everify-1@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Tennessee E-Verify coverage expands to one employee
+DESCRIPTION:Tennessee private employers with 1 or more paid employees. Th
+ e Lawful Employment Act drops from six paid employees to one for conduct
+  and employees hired on or after this date. Below 35 FTEs\, an employer 
+ may use E-Verify or a listed document\; at 35+ FTEs E-Verify is mandator
+ y. Public employers were covered July 1\, 2026. Checker: https://tools.e
+ verframelabs.com/tennessee-everify-2027/
+URL:https://tools.everframelabs.com/tennessee-everify-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Tennessee E-Verify coverage expands to one employee
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wa-fair-chance-sub15@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Washington Fair Chance amendments reach employers under 15
+DESCRIPTION:Washington employers with fewer than 15 employees. Employers 
+ with 15 or more have been under the amended RCW 49.94 duties since July 
+ 1\, 2026. Criminal-history inquiries and consideration wait until the ap
+ plicant is otherwise qualified and has a conditional offer\; arrest and 
+ juvenile records are limited\, and adult-conviction actions need a docum
+ ented assessment and two-step notices. Checker: https://tools.everframel
+ abs.com/washington-fair-chance-2027/
+URL:https://tools.everframelabs.com/washington-fair-chance-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Washington Fair Chance amendments reach employers under 15
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wa-pfml-job-protection-15@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Washington Paid Leave job protection expands to 15+ employees
+DESCRIPTION:Washington employers with 15 or more employees. The tier was 
+ 25 or more for leave ending in 2026 and drops to 15 or more on January 1
+ \, 2027 (8 or more from January 1\, 2028). Employees qualify after 180 c
+ alendar days. Restore the same or equivalent job\, continue healthcare a
+ s if working\, and send written notice after 14 days on leave. Checker: 
+ https://tools.everframelabs.com/washington-pfml-job-protection-2027/
+URL:https://tools.everframelabs.com/washington-pfml-job-protection-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Washington Paid Leave job protection expands to 15+ employees
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ada-title-ii-50k@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:ADA Title II web accessibility deadline for public entities servi
+ ng 50\,000+
+DESCRIPTION:State and local government entities with 2020 Census populati
+ on of 50\,000 or more. Web content and mobile apps must meet WCAG 2.1 Le
+ vel AA under the DOJ web rule. Public entities under 50\,000 and special
+  district governments: April 26\, 2028. Checker: https://tools.everframe
+ labs.com/ada-title-ii-deadline/
+URL:https://tools.everframelabs.com/ada-title-ii-deadline/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:ADA Title II web accessibility deadline for public entities s
+ erving 50\,000+
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:section-504-15@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:HHS Section 504 web accessibility deadline at 15+ employees
+DESCRIPTION:Recipients of HHS federal financial assistance with 15 or mor
+ e employees. Web content and mobile apps must meet WCAG 2.1 Level AA. Re
+ cipients with fewer than 15 employees: May 10\, 2028. A court challenge 
+ (NFB v. DOJ/HHS) is pending. Checker: https://tools.everframelabs.com/se
+ ction-504-deadline/
+URL:https://tools.everframelabs.com/section-504-deadline/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:HHS Section 504 web accessibility deadline at 15+ employees
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ak-min-wage-2027@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Alaska minimum wage rises to $15.00
+DESCRIPTION:Alaska employers. Alaska is the one 2027 raise outside the Ja
+ nuary 1 group\, moving to $15.00 an hour on July 1\, 2027. Checker: http
+ s://tools.everframelabs.com/minimum-wage-2027/
+URL:https://tools.everframelabs.com/minimum-wage-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Alaska minimum wage rises to $15.00
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sf-pplo-90-days-20-99@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:San Francisco paid parental leave: 90-day tenure at 20-99 employe
+ es
+DESCRIPTION:San Francisco employers with 20-99 employees. The 90-day tenu
+ re line reaches employers with 20-99 employees for leave periods beginni
+ ng on or after January 1\, 2028 (100+ were covered January 1\, 2027). Ch
+ ecker: https://tools.everframelabs.com/sf-paid-parental-leave-2027/
+URL:https://tools.everframelabs.com/sf-paid-parental-leave-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:San Francisco paid parental leave: 90-day tenure at 20-99 emp
+ loyees
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wa-pfml-job-protection-8@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Washington Paid Leave job protection expands to 8+ employees
+DESCRIPTION:Washington employers with 8 or more employees. The final step
+  in the RCW 49.45.060 tier: 8 or more employees for Paid Leave taken on 
+ or after January 1\, 2028\; 180-day tenure and the restore/healthcare/no
+ tice duties continue. Checker: https://tools.everframelabs.com/washingto
+ n-pfml-job-protection-2027/
+URL:https://tools.everframelabs.com/washington-pfml-job-protection-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Washington Paid Leave job protection expands to 8+ employees
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ada-title-ii-small@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20280426
+DTEND;VALUE=DATE:20280427
+SUMMARY:ADA Title II web accessibility deadline for smaller public entiti
+ es
+DESCRIPTION:Public entities with 2020 Census population under 50\,000\, a
+ nd special district governments. WCAG 2.1 Level AA compliance date for w
+ eb content and mobile apps under the DOJ web rule. Checker: https://tool
+ s.everframelabs.com/ada-title-ii-deadline/
+URL:https://tools.everframelabs.com/ada-title-ii-deadline/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:ADA Title II web accessibility deadline for smaller public en
+ tities
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:section-504-small@tools.everframelabs.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20280510
+DTEND;VALUE=DATE:20280511
+SUMMARY:HHS Section 504 web accessibility deadline under 15 employees
+DESCRIPTION:Recipients of HHS federal financial assistance with fewer tha
+ n 15 employees. WCAG 2.1 Level AA compliance date for web content and mo
+ bile apps. Court challenge (NFB v. DOJ/HHS) noted on the 15+ deadline\; 
+ this date is from the same interim final rule. Checker: https://tools.ev
+ erframelabs.com/section-504-deadline/
+URL:https://tools.everframelabs.com/section-504-deadline/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:HHS Section 504 web accessibility deadline under 15 employees
+END:VALARM
+END:VEVENT
+END:VCALENDAR
