@@ -72,7 +72,7 @@
   <header class="site-head">
     <div class="brand"><a href="https://tools.everframelabs.com/">Debit Is Left &mdash; Free Tools</a></div>
     <h1>2027 Employer Compliance Quick Check</h1>
-    <p class="lede">Nine employment-law rules start January 1, 2027 &mdash; and each one reaches a different state, size and set of facts. Enter your facts below and this page lists the dates whose stated thresholds match, with the threshold and the checker that decides your exact date. You can also download the matching dates to your calendar.</p>
+    <p class="lede">Nine employment-law rules start January 1, 2027 &mdash; and each one reaches a different state, size and set of facts. Enter your facts below and this page lists the dates whose stated thresholds match, with the threshold and the checker that decides your exact date. You can also download the matching dates to your calendar, or copy a link to this result to send to payroll or counsel.</p>
   </header>
 
   <section class="panel" aria-labelledby="facts-h">
@@ -122,6 +122,10 @@
     <h2 id="results-h">Your 2027 dates</h2>
     <p id="summary" class="summary" aria-live="polite"></p>
     <div id="results"></div>
+    <div id="share-wrap" style="display:none;margin:12px 0 2px">
+      <button type="button" class="btn secondary" id="share-btn">Copy link to this result</button>
+      <p class="meta" style="margin:8px 0 0">Send it to payroll or counsel &mdash; it opens on exactly these answers. The link carries only the state, headcount and flag answers, never a name or email.</p>
+    </div>
     <div id="ics-wrap" style="display:none;margin:14px 0 2px">
       <button type="button" class="btn" id="ics-btn">Add these dates to your calendar (.ics)</button>
       <p class="meta" style="margin:8px 0 0">A one-time file of the dates listed above, with a 7-day reminder. It does not subscribe you to updates &mdash; the full calendar below does that.</p>
@@ -155,6 +159,7 @@
   var interacted = false;
   var trackedOnce = false;
   var lastResult = null;
+  var currentShareHref = '';
 
   // Funnel events: type + page URL only. No cookies, IDs or typed data.
   function track(type) {
@@ -198,6 +203,39 @@
     } catch (e) {}
   }
 
+  // A shared result link encodes only the entered facts (state, headcount,
+  // flags). Opening it prefills them before the first render; because
+  // `interacted` stays false, that load fires no employer_quickcheck_run
+  // event -- the run still requires the recipient's own change or Check.
+  function shareBase() {
+    if (location.origin && location.origin !== 'null') return location.origin + location.pathname;
+    return location.href.split('?')[0].split('#')[0];
+  }
+  function shareHref(r) {
+    var params = '?st=' + encodeURIComponent(r.state) + '&n=' + r.employees;
+    if ($('sf').checked) params += '&sf=1';
+    if ($('pub').checked) params += '&pub=1';
+    if ($('hhs').checked) params += '&hhs=1';
+    if ($('ai').checked) params += '&ai=1';
+    return shareBase() + params;
+  }
+  function applyShareParams() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var st = String(q.get('st') || '').toUpperCase();
+      if (st === 'OTHER' || /^[A-Z]{2}$/.test(st)) {
+        if (document.querySelector('#state option[value="' + st + '"]')) $('state').value = st;
+      }
+      var n = q.get('n');
+      if (n !== null && /^\d{1,7}$/.test(n)) $('employees').value = n;
+      [['sf', 'sf'], ['pub', 'pub'], ['hhs', 'hhs'], ['ai', 'ai']].forEach(function (pair) {
+        var v = q.get(pair[0]);
+        if (v === '1' || v === 'true') $(pair[1]).checked = true;
+        else if (v === '0' || v === 'false') $(pair[1]).checked = false;
+      });
+    } catch (e) {}
+  }
+
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
   function render() {
@@ -211,10 +249,13 @@
       hhsFunding: $('hhs').checked,
       aiDecisions: $('ai').checked
     });
-    var summary = $('summary'), results = $('results'), skipped = $('skipped'), wrap = $('skipped-wrap'), icsWrap = $('ics-wrap');
+    var summary = $('summary'), results = $('results'), skipped = $('skipped'), wrap = $('skipped-wrap'), icsWrap = $('ics-wrap'), shareWrap = $('share-wrap');
     clear(results); clear(skipped);
     lastResult = null;
+    currentShareHref = '';
+    $('share-btn').textContent = 'Copy link to this result';
     icsWrap.style.display = 'none';
+    shareWrap.style.display = 'none';
 
     if (r.error === 'employees') {
       summary.textContent = 'Enter your employee count as a whole number to run the check.';
@@ -227,6 +268,9 @@
       return;
     }
     lastResult = r;
+    currentShareHref = shareHref(r);
+    try { history.replaceState(null, '', currentShareHref); } catch (e) {}
+    shareWrap.style.display = '';
 
     var count = r.applicable.length;
     icsWrap.style.display = count ? '' : 'none';
@@ -265,6 +309,29 @@
     $(id).addEventListener('change', function () { interacted = true; render(); });
   });
 
+  $('share-btn').addEventListener('click', function () {
+    if (!lastResult) return;
+    var url = currentShareHref || shareHref(lastResult);
+    function done() { $('share-btn').textContent = 'Link copied \u2014 send it to payroll or counsel'; }
+    function fallback() { try { window.prompt('Copy this link to your result:', url); } catch (e) {} done(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else { fallback(); }
+    try {
+      var body = JSON.stringify({
+        type: 'employer_quickcheck_share_copied',
+        href: (shareBase() + '|rules=' + lastResult.applicable.length).slice(0, 500)
+      });
+      fetch('https://api.everframelabs.com/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) {}
+  });
+
   $('ics-btn').addEventListener('click', function () {
     if (!lastResult || !lastResult.applicable.length) return;
     var ics = E.buildIcs(lastResult, { dtstamp: new Date() });
@@ -292,6 +359,7 @@
     } catch (e) {}
   });
 
+  applyShareParams();
   render();
 })();
 </script>
