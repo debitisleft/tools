@@ -34,6 +34,7 @@
   .btn { display:inline-block; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; border-radius:10px; padding:10px 14px; font-size:14px; border:1px solid var(--accent); cursor:pointer; font-family:inherit; }
   .btn:hover { text-decoration:underline; }
   .btn.secondary { background:#fff; color:var(--ink); border-color:var(--line); }
+  .btnrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 4px; }
   .meta { color:var(--muted); font-size:14px; }
   .deadline { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
   .deadline.later { border-left-color:#8a6d3b; }
@@ -69,14 +70,19 @@
   <header class="site-head">
     <div class="brand"><a href="https://tools.everframelabs.com/">Debit Is Left &mdash; Free Tools</a></div>
     <h1>2027 employer compliance calendar</h1>
-    <p class="lede">Eleven employment-law rules take effect on January 1, 2027, followed by two accessibility deadlines in the spring and the first 2028 phase-ins. Download the calendar once and each date lands in your calendar with a seven-day reminder &mdash; and each item links the checker that tells you whether the rule reaches you.</p>
+    <p class="lede">Nine employment-law rules take effect on January 1, 2027, followed by two accessibility deadlines in the spring, Alaska&rsquo;s July 1 wage increase and four 2028 phase-ins. Add the calendar once and each date lands in your calendar with a seven-day reminder &mdash; and each item links the checker that tells you whether the rule reaches you.</p>
   </header>
 
   <section class="panel" id="get">
     <h2>Get the calendar</h2>
-    <p>One all-day event per date, with a reminder seven days before. Import the file into Google Calendar, Outlook or Apple Calendar.</p>
-    <p><a class="btn" id="ics-link" href="employer-2027.ics">Download employer-2027.ics</a> <span class="meta">16 dates &middot; Jan. 1, 2027 &ndash; May 10, 2028</span></p>
-    <p class="meta">Free to embed on a firm, association or HR site &mdash; see <a href="#embed">the snippet below</a>. No account, no tracking beyond an aggregate page count.</p>
+    <p>One all-day event per date, with a reminder seven days before. Subscribe in one tap, or download the file to import into any calendar app.</p>
+    <p class="btnrow">
+      <a class="btn cal-link" id="ics-google" href="https://calendar.google.com/calendar/render?cid=https%3A%2F%2Ftools.everframelabs.com%2Femployer-2027-deadlines%2Femployer-2027.ics" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <a class="btn secondary cal-link" id="ics-outlook" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Ftools.everframelabs.com%2Femployer-2027-deadlines%2Femployer-2027.ics&amp;name=2027%20employer%20compliance%20deadlines" target="_blank" rel="noopener">Outlook</a>
+      <a class="btn secondary cal-link" id="ics-apple" href="webcal://tools.everframelabs.com/employer-2027-deadlines/employer-2027.ics">Apple / other</a>
+    </p>
+    <p><a class="btn secondary cal-link" id="ics-link" href="employer-2027.ics">Download employer-2027.ics</a> <span class="meta">16 dates &middot; Jan. 1, 2027 &ndash; May 10, 2028</span></p>
+    <p class="meta">Subscribe once and the dates arrive on their own; if a covered date changes, the feed is updated in one place. Free to embed on a firm, association or HR site &mdash; see <a href="#embed">the snippet below</a>. No account, no tracking beyond an aggregate page count.</p>
   </section>
 
   <main>
@@ -284,10 +290,9 @@
     } catch (e) {}
   }
 
-  var ics = document.getElementById("ics-link");
-  if (ics) {
-    ics.addEventListener("click", function () { track("employer_calendar_ics"); });
-  }
+  Array.prototype.forEach.call(document.querySelectorAll(".cal-link"), function (el) {
+    el.addEventListener("click", function () { track("employer_calendar_ics"); });
+  });
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
