@@ -434,6 +434,20 @@
 
   render();
   initEmbedPanel();
+
+  // Embed loads: fire once in embed mode when framed by another host, so
+  // live embeds are countable by embedding host instead of only snippet
+  // copies on the generator page (intent, not deployment). The href
+  // carries only the embedding host (document.referrer origin), never host
+  // path/query. Same-host frames fire nothing: direct ?embed=1 visits have
+  // no referrer, and the generator page's own preview iframe is same-host.
+  if (isEmbed) {
+    var refHost = "";
+    try { refHost = document.referrer ? new URL(document.referrer).host : ""; } catch (e) {}
+    if (refHost && refHost !== location.host) {
+      track('tax_calendar_embedded', location.href + '|ref=' + refHost);
+    }
+  }
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
