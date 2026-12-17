@@ -82,7 +82,7 @@
       <a class="btn secondary cal-link" id="ics-apple" href="webcal://tools.everframelabs.com/employer-2027-deadlines/employer-2027.ics">Apple / other</a>
     </p>
     <p><a class="btn secondary cal-link" id="ics-link" href="employer-2027.ics">Download employer-2027.ics</a> <span class="meta">16 dates &middot; Jan. 1, 2027 &ndash; May 10, 2028</span></p>
-    <p class="meta">Subscribe once and the dates arrive on their own; if a covered date changes, the feed is updated in one place. Free to embed on a firm, association or HR site &mdash; see <a href="#embed">the snippet below</a>. No account, no tracking beyond an aggregate page count.</p>
+    <p class="meta">Subscribe once and the dates arrive on their own; if a covered date changes, the feed is updated in one place. Free to embed on a firm, association or HR site &mdash; see <a href="#embed">the snippet below</a>. No account, no tracking beyond aggregate counts of loads, subscribes and embeds.</p>
   </section>
 
   <main>
@@ -277,9 +277,9 @@
   } catch (e) {}
 
   // Funnel events: a type and the page URL, nothing else. No cookies or IDs.
-  function track(type) {
+  function track(type, href) {
     try {
-      var body = JSON.stringify({ type: type, href: location.href.slice(0, 500) });
+      var body = JSON.stringify({ type: type, href: (href || location.href).slice(0, 500) });
       fetch("https://api.everframelabs.com/event", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -293,6 +293,17 @@
   Array.prototype.forEach.call(document.querySelectorAll(".cal-link"), function (el) {
     el.addEventListener("click", function () { track("employer_calendar_ics"); });
   });
+
+  // Embed loads: fire once in embed mode so the ">=3 distinct-site embeds"
+  // test half is countable instead of depending on inbound email. The href
+  // carries only the embedding page's host (document.referrer origin),
+  // never the host page path or query. Direct ?embed=1 visits send an
+  // empty ref and do not count as an embed instance.
+  if (document.documentElement.classList.contains("embed")) {
+    var refHost = "";
+    try { refHost = document.referrer ? new URL(document.referrer).host : ""; } catch (e) {}
+    track("employer_calendar_embedded", location.href + "|ref=" + refHost);
+  }
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
