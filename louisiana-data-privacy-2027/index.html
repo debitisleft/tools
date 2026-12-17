@@ -134,6 +134,7 @@
       </div>
       <div class="callout" id="callout"></div>
       <p style="margin:14px 0 0" id="copyRow" hidden><button class="btn" id="copyResult" type="button">Copy result to share with counsel</button> <span id="copyNote" style="font-size:13px;color:var(--muted)">Verdict and tests met &mdash; your entered revenue/volume figures are not included.</span></p>
+      <p style="margin:10px 0 0" id="icsRow" hidden><button class="btn" id="downloadIcs" type="button">Add the key dates to your calendar (.ics)</button> <span style="font-size:13px;color:var(--muted)">Jan. 1, 2027 effective date and the July 31, 2027 end of the 30-day cure window, each with a 7-day reminder. One-time file, no subscription.</span></p>
     </div>
   </section>
 
@@ -268,12 +269,16 @@
       err.textContent = ERRORS[r.error] || 'Check the entries and try again.';
       err.hidden = false;
       $('copyRow').hidden = true;
+      $('icsRow').hidden = true;
       lastResult = null;
       return;
     }
     err.hidden = true;
     $('copyRow').hidden = false;
     $('copyResult').textContent = 'Copy result to share with counsel';
+    var showIcs = (r.outcome === 'covered' || (r.outcome === 'undecided' && r.triggers.length > 0)) && futureIcsEvents().length > 0;
+    $('icsRow').hidden = !showIcs;
+    $('downloadIcs').textContent = 'Add the key dates to your calendar (.ics)';
 
     var big = 'More answers needed';
     if (r.outcome === 'covered') big = 'Covered on these answers';
@@ -372,6 +377,47 @@
     document.body.removeChild(ta);
     done();
   }
+
+  var ICS_EVENTS = [
+    { iso: '2027-01-01', ymd: '20270101', end: '20270102', uid: 'ldpa-effective-20270101@tools.everframelabs.com', summary: 'Louisiana Data Privacy Act takes effect', desc: 'Act No. 502 (SB 386) takes effect in Louisiana. Covered controllers owe the consumer rights in R.S. 51:1780.3 from today. Screen: https://tools.everframelabs.com/louisiana-data-privacy-2027/ (general information, not legal advice).' },
+    { iso: '2027-07-31', ymd: '20270731', end: '20270801', uid: 'ldpa-cure-window-end-20270731@tools.everframelabs.com', summary: 'LDPA 30-day cure window ends', desc: 'The 30-day cure window for Louisiana Attorney General enforcement actions under the Louisiana Data Privacy Act runs only through July 31, 2027. Screen: https://tools.everframelabs.com/louisiana-data-privacy-2027/ (general information, not legal advice).' }
+  ];
+
+  function futureIcsEvents() {
+    var t = todayISO();
+    return ICS_EVENTS.filter(function (e) { return e.iso >= t; });
+  }
+
+  function icsEscape(s) {
+    return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+
+  function buildIcs(events) {
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Everframe Labs//Louisiana Data Privacy Act 2027//EN', 'CALSCALE:GREGORIAN'];
+    events.forEach(function (e) {
+      lines.push('BEGIN:VEVENT', 'UID:' + e.uid, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + e.ymd, 'DTEND;VALUE=DATE:' + e.end, 'SUMMARY:' + icsEscape(e.summary), 'DESCRIPTION:' + icsEscape(e.desc), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(e.summary + ' in 7 days'), 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  $('downloadIcs').addEventListener('click', function () {
+    if (!lastResult) return;
+    var events = futureIcsEvents();
+    if (!events.length) return;
+    var blob = new Blob([buildIcs(events)], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'louisiana-data-privacy-act-2027.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    $('downloadIcs').textContent = 'Calendar file saved';
+    track('ldpa_result_ics', '|out=' + lastResult.r.outcome + '|trig=' + lastResult.r.triggers.length);
+  });
 
   $('go').addEventListener('click', function () { render(true); });
   ['business', 'entity', 'revenue', 'volume', 'salesShare'].forEach(function (id) {
