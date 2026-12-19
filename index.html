@@ -256,7 +256,7 @@
       var body = JSON.stringify({ type: type, href: String(href || location.href).slice(0, 500) });
       if (navigator.sendBeacon) {
         try {
-          var blob = new Blob([body], { type: 'application/json' });
+          var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
           if (navigator.sendBeacon('https://api.everframelabs.com/event', blob)) return;
         } catch (e) { /* fall through to fetch */ }
       }
