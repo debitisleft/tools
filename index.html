@@ -248,6 +248,37 @@
 
   <footer>&copy; 2026 Everframe Labs. Tools are planning aids, not tax, legal, or assurance advice.</footer>
 </div>
+<script>
+(function () {
+  // Privacy-first click events for the catalog: event type + destination URL, no IDs.
+  function track(type, href) {
+    try {
+      var body = JSON.stringify({ type: type, href: String(href || location.href).slice(0, 500) });
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('https://api.everframelabs.com/event', blob)) return;
+        } catch (e) { /* fall through to fetch */ }
+      }
+      fetch('https://api.everframelabs.com/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) { /* never surface analytics errors */ }
+  }
+  document.addEventListener('click', function (event) {
+    var a = event.target && event.target.closest ? event.target.closest('main .card a[href]') : null;
+    if (!a) return;
+    var href = a.href || '';
+    if (href.indexOf('mailto:') === 0) { track('firm_setup_email_click', href); return; }
+    if (a.classList.contains('secondary')) track('tool_guide_click', href);
+    else track('tool_open_click', href);
+  });
+})();
+</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0562c95f9e3942b0bd36ad63527f40b3"}'></script>
 </body>
 </html>
